@@ -1,10 +1,45 @@
-GLIDE PEARL   /   WINDOWS   /   6.0.2
+GLIDE PEARL FOR WINDOWS
+
+Windows and macOS downloads
+https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads
+
+FULL 6.0.3   /   WINDOWS 10 VERSION 2004 OR LATER AND WINDOWS 11, X64
+
+1. Exit any running copy. Extract the Full ZIP to a permanent folder.
+2. Run Glide.exe and choose Apply to Windows. No INF installer is needed.
+3. Open settings from the tray icon. Close settings to leave effects on.
+   Right-click the tray icon for quick controls.
+
+Full temporarily replaces 13 system pointer roles. Apps with custom
+cursors and protected windows may look different. The app is unsigned.
+If Windows blocks it, keep security protections on. Classic uses native
+cursor files and works where device policy allows custom pointers.
+
+CONTROLS
+
+Ctrl + Alt + F9    Switch between Opal and Snow
+Ctrl + Alt + F10   Pause or resume effects
+Ctrl + Alt + F11   Exit and restore the original pointers
+
+Choose Off, Short, Medium or Long for the trail. Click glow and fine
+pointer glow can be adjusted separately. The app saves your preferences
+locally. Startup help explains how to start it when you sign in.
+
+Live refraction is off by default and asks for confirmation. It samples
+up to 96 x 96 pixels beneath the pointer in memory. Images are neither
+saved nor transmitted.
+
+To remove Full, choose Exit and restore from the tray, remove any startup
+shortcut you created and delete the extracted folder. If needed, run
+main.cpl and reapply your saved scheme on the Pointers tab.
+
+CLASSIC 6.0.2   /   WINDOWS CURSOR THEME
 
 A pearl-white cursor set with pink and cyan loading highlights.
 Includes 15 static cursors and two animated cursors at 32, 40, 48, 64
 and 96 pixels. No app or background process is required.
 
-INSTALL
+CLASSIC INSTALL
 
 1. Extract the entire ZIP. Keep all cursor files beside Install.inf.
 2. Right-click Install.inf and choose Install. On Windows 11, select
@@ -50,9 +85,8 @@ scheme and its 17 installed cursor files. This affects other users if
 they also use these installed files. If you installed manually, delete
 the saved scheme in Mouse Properties and remove your extracted folder.
 
-The Windows scheme animates the Working and Busy pointers. Trails,
-click effects, separate glow and live refraction are desktop app effects.
-The optional HTML demo shows these effects inside a browser only.
+Classic animates the Working and Busy pointers. For a trail, click glow,
+adjustable fine pointer glow and live refraction on Windows, use Full.
 
 Design and implementation assistance by ChatGPT 6.3 Astra.
-See LICENSE.txt for the original MIT license.
+See the MIT license in the repository root or in your downloaded ZIP.

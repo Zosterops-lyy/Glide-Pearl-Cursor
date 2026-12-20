@@ -2,6 +2,8 @@
 
 **1.0.0 preview · macOS 12 or later · Apple silicon and Intel**
 
+[Download for Mac](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl-Mac-1.0.0.zip) · [Theme only](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl.cape) · [Windows downloads](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads)
+
 The ZIP includes a menu bar app for motion and a separate theme for the pointers. You can use either part on its own.
 
 ## Turn on the trail
@@ -34,6 +36,6 @@ On a Mac with Xcode Command Line Tools installed, download the repository source
 bash macOS/build.sh
 ```
 
-The script runs the renderer tests, builds both CPU architectures, verifies the ad hoc signature and writes a ZIP and SHA-256 checksums to `macOS/build/`. The release workflow also unpacks the ZIP and checks that the menu bar app launches. Physical display tests and third-party theme import still need verification.
+The script runs the renderer tests, builds both CPU architectures, verifies the ad hoc signature and writes a ZIP and SHA-256 checksums to `macOS/build/`. The [release build](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/actions/runs/50690351746) verified both CPU architectures and launched the unpacked app on an Apple silicon runner. Physical display tests and third-party theme import still need verification.
 
 Design and implementation assistance by **ChatGPT 6.3 Astra**. Released under the MIT License.
