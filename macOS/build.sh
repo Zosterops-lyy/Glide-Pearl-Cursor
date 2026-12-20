@@ -35,6 +35,7 @@ archive=Glide-Pearl-Mac-1.0.0.zip
 ditto -c -k --keepParent --norsrc "$dir" "$tmp/$archive"
 unzip -tq "$tmp/$archive"
 mv "$tmp/$archive" build/
-(cd build && shasum -a 256 "$archive"; shasum -a 256 Glide-Pearl.cape) > build/SHA256SUMS.txt
+cp Glide-Pearl.cape build/
+(cd build && shasum -a 256 "$archive" Glide-Pearl.cape > SHA256SUMS.txt && shasum -a 256 -c SHA256SUMS.txt)
 cat build/SHA256SUMS.txt
 echo "Built $PWD/build/$archive"
