@@ -8,7 +8,7 @@ A pearl-white pointer with a moving highlight. A single ribbon follows your hand
 
 **[Download the full desktop app for Windows (ZIP)](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Glide-Pearl-6.0.3-Full-x64.zip)** &nbsp; · &nbsp; [Download the interactive preview](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Preview.html) &nbsp; · &nbsp; [Checksums](SHA256SUMS.txt)
 
-> The portable app is unsigned. Windows Smart App Control may block it. Keep your protections enabled. If blocked, use the signed Store edition if you have access or try [Classic](#classic).
+> Full uses an unsigned app. If Windows blocks `Glide.exe`, keep security protections on. [Classic](#classic) works without an app if your device allows custom pointers.
 
 ## Start the full app
 
@@ -24,7 +24,7 @@ The full app runs on Windows 10 version 2004 or later and Windows 11 on x64. It 
 - **Finish** switches between Opal and Snow. **Trail** cycles through Off, Short, Medium and Long.
 - **Click glow** gives left and right clicks different colours. **Fine pointer glow** controls the haze around text, move and resize pointers.
 - **Live refraction** bends the background inside the pointer. It starts off and requires confirmation. The app samples up to 96 × 96 screen pixels under the pointer in memory. It does not save images or transmit data.
-- **Startup help** explains how to add a shortcut if you want the app to start at sign-in. The portable build stores preferences separately from the Store version.
+- **Startup help** explains how to add a shortcut if you want the app to start at sign-in. The app saves preferences for the current Windows user.
 
 | Shortcut | Action |
 | --- | --- |
@@ -38,10 +38,17 @@ To remove the app, choose **Exit and restore** from the tray, remove any startup
 
 [Download Classic 6.0.2 (ZIP)](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Glide-Pearl-6.0.2-Windows.zip) · [Pointer files](windows/) · [Manual setup and removal](windows/README.txt)
 
-Classic is the optional Windows scheme. It includes 15 static pointers and two animated loading pointers in five sizes. It runs without a tray app. The motion trail, click glow, fine pointer glow and refraction above require **Full**.
+Choose **Classic** if you want the pearl-white pointers without a background app. Windows loads the 15 static `.cur` files and two animated `.ani` files directly. Working and Busy still animate. The motion trail, click glow, fine pointer glow and refraction require **Full**.
+
+**If Windows blocks Full**, you can try Classic without running `Glide.exe` or installing an INF file. A device policy that prevents custom pointers can still block this option.
+
+1. Extract Classic to a permanent folder. Press **Win + R**, type `main.cpl` and press **Enter**.
+2. Open **Pointers**. Save your current scheme with **Save As** if needed.
+3. Under **Customize**, choose **Normal Select** → **Browse**, open `Normal.cur` and click **Apply**.
+4. For animated loading, assign `Working.ani` to **Working in Background** and `Busy.ani` to **Busy**. The [role map](windows/README.txt) covers the other pointers. Save the new scheme and keep the folder in place.
 
 <details>
-<summary>Show the Classic pointers and installation steps</summary>
+<summary>Show all 17 pointers and the optional INF installer</summary>
 
 ![Classic pointers on light and dark backgrounds](docs/pointers.png)
 
