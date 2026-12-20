@@ -17,8 +17,8 @@ xcrun clang -std=c11 -Wall -Wextra -O2 Motion/test.c -o "$tmp/test"
 "$tmp/test"
 xcrun clang -O2 -mmacosx-version-min=12.0 -arch arm64 -arch x86_64 \
     -fobjc-arc -Wall -Wextra -Wno-unused-parameter Motion/main.m -framework Cocoa -o "$exe"
-lipo -verify_arch x86_64 arm64 "$exe"
-lipo -archs "$exe"
+lipo "$exe" -verify_arch x86_64 arm64
+lipo "$exe" -archs
 for size in 16 32 128 256 512; do
     name="$icons/icon_${size}x${size}"
     sips -z "$size" "$size" Motion/Icon.png --out "$name.png" >/dev/null
