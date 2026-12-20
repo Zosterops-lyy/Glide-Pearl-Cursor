@@ -1,0 +1,32 @@
+; Switch to another pointer scheme before removing Glide Pearl.
+[Version]
+Signature="$Windows NT$"
+
+[DefaultInstall]
+DelReg=GlidePearl.Scheme
+DelFiles=GlidePearl.Files
+
+[DestinationDirs]
+GlidePearl.Files=10,"Cursors\GlidePearl"
+
+[GlidePearl.Scheme]
+HKCU,"Control Panel\Cursors\Schemes","Glide Pearl"
+
+[GlidePearl.Files]
+Normal.cur
+Help.cur
+Working.ani
+Busy.ani
+Precision.cur
+Text.cur
+Handwriting.cur
+Unavailable.cur
+Vertical.cur
+Horizontal.cur
+NWSE.cur
+NESW.cur
+Move.cur
+Alternate.cur
+Link.cur
+Location.cur
+Person.cur

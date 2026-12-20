@@ -1,0 +1,33 @@
+; Glide Pearl 6.0.2 for Windows
+; Install, then choose Glide Pearl under Mouse Properties > Pointers.
+[Version]
+Signature="$Windows NT$"
+
+[DefaultInstall]
+CopyFiles=GlidePearl.Files
+AddReg=GlidePearl.Scheme
+
+[DestinationDirs]
+GlidePearl.Files=10,"Cursors\GlidePearl"
+
+[GlidePearl.Scheme]
+HKCU,"Control Panel\Cursors\Schemes","Glide Pearl",0x00000000,"%10%\Cursors\GlidePearl\Normal.cur,%10%\Cursors\GlidePearl\Help.cur,%10%\Cursors\GlidePearl\Working.ani,%10%\Cursors\GlidePearl\Busy.ani,%10%\Cursors\GlidePearl\Precision.cur,%10%\Cursors\GlidePearl\Text.cur,%10%\Cursors\GlidePearl\Handwriting.cur,%10%\Cursors\GlidePearl\Unavailable.cur,%10%\Cursors\GlidePearl\Vertical.cur,%10%\Cursors\GlidePearl\Horizontal.cur,%10%\Cursors\GlidePearl\NWSE.cur,%10%\Cursors\GlidePearl\NESW.cur,%10%\Cursors\GlidePearl\Move.cur,%10%\Cursors\GlidePearl\Alternate.cur,%10%\Cursors\GlidePearl\Link.cur,%10%\Cursors\GlidePearl\Location.cur,%10%\Cursors\GlidePearl\Person.cur"
+
+[GlidePearl.Files]
+Normal.cur
+Help.cur
+Working.ani
+Busy.ani
+Precision.cur
+Text.cur
+Handwriting.cur
+Unavailable.cur
+Vertical.cur
+Horizontal.cur
+NWSE.cur
+NESW.cur
+Move.cur
+Alternate.cur
+Link.cur
+Location.cur
+Person.cur
