@@ -1,0 +1,42 @@
+name: Glide Pearl for macOS
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'macOS/**'
+      - '.github/workflows/mac-motion.yml'
+permissions:
+  contents: read
+jobs:
+  mac:
+    if: github.repository == 'Zosterops-lyy/Glide-Pearl-Cursor' && startsWith(github.event.head_commit.message, 'Build Glide Pearl for macOS 1.0.0')
+    runs-on: macos-15
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Test and build the universal app
+        run: bash macOS/build.sh
+      - name: Verify and launch the packaged app
+        run: |
+          set -euo pipefail
+          ditto -x -k macOS/build/Glide-Pearl-Mac-1.0.0.zip "$RUNNER_TEMP/unpacked"
+          app="$RUNNER_TEMP/unpacked/Glide Pearl for Mac/Glide Pearl Motion.app"
+          codesign --verify --strict --verbose=2 "$app"
+          cmp macOS/Glide-Pearl.cape "$app/Contents/Resources/Glide-Pearl.cape"
+          python3 -c 'import subprocess,sys; subprocess.run([sys.argv[1],"--smoke-test"],timeout=25,check=True)' "$app/Contents/MacOS/GlidePearlMotion"
+      - name: Publish the Mac preview once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if ! gh release view mac-v1.0.0 >/dev/null 2>&1; then
+            gh release create mac-v1.0.0 macOS/build/Glide-Pearl-Mac-1.0.0.zip \
+              macOS/build/SHA256SUMS.txt macOS/Glide-Pearl.cape \
+              --target "$GITHUB_SHA" --title 'Glide Pearl for macOS 1.0.0' \
+              --prerelease --notes-file macOS/Release.md
+          fi
