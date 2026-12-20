@@ -1,49 +1,59 @@
 # Glide Pearl
 
-A pearl-white Windows cursor theme with rose and cyan highlights. The light travels around the arrow while Windows is working, then speeds up when it is busy.
+**Full desktop edition · Windows x64 · 6.0.3**
 
-![Normal, working and busy pointers](docs/loading.gif)
+A pearl-white pointer with a moving highlight. A single ribbon follows your hand, with pink and cyan light along its edges. Fine pointers keep a solid white stroke and a soft glow.
 
-**[Download Glide Pearl 6.0.2 for Windows](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Glide-Pearl-6.0.2-Windows.zip)** · [Browse the cursor files](windows/) · [Download the interactive demo](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Preview.html)
+![Full desktop effects rendered by Glide Pearl. A curved trail, two click glows, a rotating loading highlight and fine pointer glow.](docs/motion.gif)
 
-The Windows theme includes **17 pointer roles** and five sizes per role (32, 40, 48, 64 and 96 px). It uses standard Windows cursor files and runs without a background app.
+**[Download the full desktop app for Windows (ZIP)](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Glide-Pearl-6.0.3-Full-x64.zip)** &nbsp; · &nbsp; [Download the interactive preview](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Preview.html) &nbsp; · &nbsp; [Checksums](SHA256SUMS.txt)
 
-## Install
+> The portable app is unsigned. Windows Smart App Control may block it. Keep your protections enabled. If blocked, use the signed Store edition if you have access or try [Classic](#classic).
 
-1. Extract the Windows ZIP. Keep all files together.
-2. Right-click **Install.inf** and choose **Install**. On Windows 11 you may need **Show more options** first.
-3. Press **Win + R**, type `main.cpl`, then open **Pointers**. Save your current custom scheme with **Save As** if needed.
-4. Select **Glide Pearl** under **Scheme** and choose **Apply**.
+## Start the full app
 
-The installer copies the pointers to `%SystemRoot%\Cursors\GlidePearl` and registers the scheme for the current user. Windows may ask for permission. If you prefer to assign the files manually, follow the [role map](windows/README.txt) and keep the extracted folder in place.
+1. Extract the **Full x64** ZIP to a permanent folder. Exit any running copy of Glide Pearl first.
+2. Open **Glide.exe** to preview the effects, then choose **Apply to Windows**. No INF installation is needed.
+3. Move the pointer, try left and right clicks, and hover over text. The default finish is **Opal**, with a medium trail and fine pointer glow.
+4. Close the settings window to keep the effects running. Click the tray icon to reopen settings, or right-click for quick controls.
 
-## All 17 pointers
+The full app runs on Windows 10 version 2004 or later and Windows 11 on x64. It temporarily replaces 13 system pointer roles. Apps with custom cursors and protected windows may look different.
 
-![The full pointer set on dark and light backgrounds](docs/pointers.png)
+## Customize the effects
 
-The first row shows Normal, Help, Working, Busy, Precision, Text and Handwriting. The second row shows Unavailable, four resize directions, Move, Alternate, Link, Location and Person.
+- **Finish** switches between Opal and Snow. **Trail** cycles through Off, Short, Medium and Long.
+- **Click glow** gives left and right clicks different colours. **Fine pointer glow** controls the haze around text, move and resize pointers.
+- **Live refraction** bends the background inside the pointer. It starts off and requires confirmation. The app samples up to 96 × 96 screen pixels under the pointer in memory. It does not save images or transmit data.
+- **Startup help** explains how to add a shortcut if you want the app to start at sign-in. The portable build stores preferences separately from the Store version.
 
-| Feature | Windows theme | Interactive demo |
-| --- | --- | --- |
-| Pointer roles | 17 | 13 original roles |
-| Working and Busy | Animated `.ani` files | Simulated |
-| Motion trail, click glow and live refraction | Require the separate desktop app | Try them inside the preview area |
+| Shortcut | Action |
+| --- | --- |
+| Ctrl + Alt + F9 | Switch finishes |
+| Ctrl + Alt + F10 | Pause or resume |
+| Ctrl + Alt + F11 | Exit and restore |
 
-Download `Preview.html` and open it locally in a browser. Move the pointer, click either mouse button or choose **Loading**. The demo samples its own canvas for refraction. It never reads your desktop. The desktop app is distributed separately.
+To remove the app, choose **Exit and restore** from the tray, remove any startup shortcut you created and delete the extracted folder. If needed, run `main.cpl` and reapply your saved scheme on the **Pointers** tab.
 
-## Restore or uninstall
+## Classic
 
-First select a different scheme in **Mouse Properties → Pointers** and click **Apply**. If you used the installer, right-click **Uninstall.inf** and choose **Install**. This removes the scheme entry and the installed cursor files. For a manual setup, remove the saved scheme and then delete its folder.
+[Download Classic 6.0.2 (ZIP)](https://github.com/Zosterops-lyy/Glide-Pearl/raw/refs/heads/main/Glide-Pearl-6.0.2-Windows.zip) · [Pointer files](windows/) · [Manual setup and removal](windows/README.txt)
 
-## Verification
+Classic is the optional Windows scheme. It includes 15 static pointers and two animated loading pointers in five sizes. It runs without a tray app. The motion trail, click glow, fine pointer glow and refraction above require **Full**.
 
-The packaged cursors were checked for dimensions, hotspots, transparency masks, animation frames and scheme order. Windows installation has not been tested on a live desktop.
+<details>
+<summary>Show the Classic pointers and installation steps</summary>
 
-SHA-256 for the Windows ZIP
+![Classic pointers on light and dark backgrounds](docs/pointers.png)
 
-```text
-a442ec19951179a9c3defb487bed2e820401440109c1e652ecf19076eea888aa
-```
+Extract the Classic ZIP, right-click **Install.inf** and choose **Install**. Open `main.cpl` → **Pointers** and apply **Glide Pearl**. To remove Classic, apply another scheme first, then right-click **Uninstall.inf** and choose **Install**.
+
+</details>
+
+## Preview and verification
+
+Open the downloaded `Preview.html` locally. The interactive demo uses its own canvas. The animated image above was rendered with the desktop engine and shows several pointer roles together. It is not a Windows screen recording.
+
+The release was checked with 11,648 rendered frames, 16 simulated Windows scenarios, browser preview tests and ZIP integrity checks. Live Windows installation remains unverified.
 
 ## Credits
 
