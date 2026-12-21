@@ -3,17 +3,10 @@ GLIDE PEARL FOR WINDOWS
 Windows and macOS downloads
 https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads
 
-
-WEB POINTERS   /   OPTIONAL
-
-Chrome supplies separate row and column dividers. To use the matching
-pointers on ChatGPT, keep the Browser folder, open chrome://extensions,
-enable Developer mode, choose Load unpacked and select Browser. Reload
-ChatGPT. See Browser/INSTALL.txt. Install just one copy per profile.
-
-The Extras folder contains 11 optional five-size .cur files for software
-that supports custom roles. They are not part of the Windows scheme.
-Use Browser for the ChatGPT sidebar, not an INF file.
+Both ZIPs include extra cursors for apps that accept custom assignments.
+For the ChatGPT sidebar, keep the Browser folder and load it once in
+Chrome as described in Browser/INSTALL.txt. Keep that folder in place
+until you remove the extension from chrome://extensions.
 
 FULL 6.0.4   /   WINDOWS 10 VERSION 2004 OR LATER AND WINDOWS 11, X64
 

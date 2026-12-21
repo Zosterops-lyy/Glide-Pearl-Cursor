@@ -1,35 +1,23 @@
-# Glide Pearl for ChatGPT
+# Glide Pearl in Chrome
 
-A small, optional Chrome extension for **https://chatgpt.com/** on Windows and macOS. Use it on its own or alongside Glide Pearl.
-
-Chrome supplies its own column and row dividers on Windows. Replacing the system resize arrows alone leaves these dividers unchanged. This theme uses the computed CSS cursor, so it works without depending on a particular sidebar layout.
+The **Browser** folder in each [Glide Pearl ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads) supplies the cursor shapes that Chrome draws for ChatGPT. It follows the CSS cursor requested by the page. For example, a sidebar divider has a center bar, while a window edge uses the ordinary resize arrow.
 
 ## Install
 
-1. Download the [browser ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Glide-Pearl-ChatGPT-1.0.1.zip) and extract it to a permanent folder. Both Windows ZIPs also include the same **Browser** folder. Install only one copy.
-2. In Chrome, open `chrome://extensions`. Enable **Developer mode**, select **Load unpacked** and choose the **Browser** folder containing `manifest.json`. If using a checkout, select the repository’s **browser** folder.
-3. Reload any open ChatGPT tabs. Move the pointer over the sidebar divider, drag it and release. A split arrow with a center bar should appear when the page requests a column divider. The ordinary double arrow is still used for horizontal window resizing.
-4. To remove it, choose **Remove** on the extension card and refresh ChatGPT. To update it, replace the files in place, click the extension’s reload icon and refresh ChatGPT.
+1. Keep **Browser** in a permanent location. If you have a source checkout, use the **browser** directory.
+2. Open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked** and select the folder containing `manifest.json`. Use one copy per profile and respect any limits on local extensions.
+3. Reload ChatGPT and drag the sidebar divider.
 
-Use only if your browser allows local extensions. Review the two small text files `manifest.json` and `pearl.js` before installing. The CSS file contains the images.
+To update, replace the files in place, click the extension’s reload icon and refresh ChatGPT. To uninstall, choose **Remove** on the extension card and refresh ChatGPT before deleting the folder.
 
-## Update from 1.0.0
+![Cursor styles on light and dark backgrounds](../docs/browser.png)
 
-Replace the files in the **Browser** folder you already loaded. On `chrome://extensions`, click the reload icon for Glide Pearl and refresh ChatGPT. The desktop app can stay installed. If you use the optional **Extras** files separately, replace those as well.
+Dividers, cell selection, vertical text and zoom use fine white strokes with diffuse light. Grab, grabbing, copy, alias and context menu use pearl highlights. All 11 shapes have 1× and 2× artwork.
 
-## Coverage
+## Site access
 
-![Browser pointers in dark and light themes](../docs/browser.png)
+The extension runs on `https://chatgpt.com/*`. It checks the cursor style on the hovered element and marks that element temporarily. It does not read conversations, store input or send data. It leaves custom image cursors, embedded frames, browser controls and other sites alone.
 
-- **Pearl finish** · Grab, grabbing, copy, alias and context menu use a beveled white surface with a colored highlight inside the silhouette.
-- **Solid strokes and diffuse light** · Column and row dividers, cell selection, vertical text, zoom in and zoom out.
-
-All 11 roles have 1× and 2× artwork. Standard system pointers remain under desktop control. The theme does not replace custom image cursors, browser controls, native drag feedback, middle-button scrolling, other sites or embedded frames.
-
-## Access
-
-Chrome grants the content script access to the matching site. The script checks the CSS cursor keyword on the hovered element and adds a temporary attribute. It leaves mouse events alone. It does not inspect conversations, save input or transmit data. There is no background process or remote code.
-
-Independent project. No affiliation with OpenAI or Google.
+Independent community project. No affiliation with OpenAI or Google.
 
 Design and implementation assistance by **ChatGPT 6.3 Astra**.

@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glide Pearl 6.0.4 · Motion preview</title>
+<style>
+:root{color-scheme:light dark;--font-size-base:16px;--bg:#fafaf8;--fg:#202126;--edge:#dadada;--sub:#68686c;--card-foreground:var(--fg)}
+@media (prefers-color-scheme:dark){:root{--bg:#202126;--fg:#fafaf8;--edge:#414247;--sub:#b7b8be}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{width:min(860px,92%);margin:clamp(24px,9vh,96px) auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:16px;margin-bottom:22px}
+h1{margin:0;font-size:26px;font-weight:550;letter-spacing:-.045em}
+p{color:var(--sub);margin:6px 0;font-size:14px}
+.card{border-block:1px solid var(--edge)}
+.form-select,.btn{background:var(--bg);color:var(--fg);border:1px solid var(--edge);font:inherit;padding:8px 18px;border-radius:30px;min-height:44px}
+.btn-primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn:hover{border-color:var(--fg)}.btn:active{transform:scale(.97)}
+.viz-row,.form-check{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.form-check{gap:6px;min-height:44px;color:var(--sub);font-size:14px}
+.form-check-input{width:18px;height:18px;accent-color:var(--fg)}
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+
+body{background:radial-gradient(ellipse at 87% 8%,#f4f1fb,transparent 55%),#f7f9fb;color:#202439;min-height:100vh;--sub:#5d6173;--edge:#dfe3ef;--bg:#fff;--fg:#212940;color-scheme:light}
+main{width:min(880px,92%);margin:clamp(24px,6vh,70px) auto}h1{font-size:clamp(34px,5vw,50px);font-weight:580;letter-spacing:-.055em;line-height:1.2}small{font-size:11px;letter-spacing:.12em;color:#626987;font-weight:650}header{align-items:center;gap:14px}
+.card{border:0;border-radius:24px;overflow:hidden;box-shadow:0 16px 42px #28375214;margin-bottom:24px}
+#glide-pearl-orbit .viz-row{gap:12px}#glide-pearl-orbit .gl-actions{width:100%;justify-content:center;gap:8px}
+#glide-pearl-orbit .btn{min-width:82px}.form-select,.btn{font-size:14px;border-radius:13px}.form-check{margin-left:6px}
+footer{margin:24px auto;padding-top:15px;border-top:1px solid #dfe3ed;text-align:center}footer p{font-size:13px}
+@media(max-width:530px){#glide-pearl-orbit .gl-actions .btn{padding:6px 12px;min-width:0;flex:1}header button{padding:6px 12px!important}#glide-pearl-orbit .viz-row{gap:6px}small{font-size:9px}#glide-pearl-orbit .form-select{padding:7px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>WINDOWS &nbsp; / &nbsp; 6.0.4 &nbsp; · &nbsp; MOTION PREVIEW</small><h1>Glide Pearl</h1></div><button class="btn" data-light>Light background</button></header>
+<p style="margin:0 0 20px">Try the full desktop effects below, or <a style="color:#5c519f" href="#scheme">see the 17 Windows pointers</a> in the optional Classic theme.</p>
+<div id="glide-pearl-orbit">
+<style>
+#glide-pearl-orbit canvas{display:block;width:100%;height:clamp(212px,45vw,350px);touch-action:none;user-select:none;color:var(--card-foreground)}
+#glide-pearl-orbit .viz-row{justify-content:center;margin-top:calc(.6 * var(--font-size-base))}
+#glide-pearl-orbit .gl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.38 * var(--font-size-base))}
+@media (pointer:fine){#glide-pearl-orbit canvas[data-ready]{cursor:none}}
+</style>
+<div class="card">
+<canvas role="img" aria-label="A white pointer with a tapered trail, pink and cyan click effects and a moving loading highlight."></canvas>
+</div>
+<div class="viz-row">
+<div class="gl-actions">
+<button type="button" class="btn btn-primary" data-slide>Glide</button>
+<button type="button" class="btn" data-left>Left click</button>
+<button type="button" class="btn" data-right>Right click</button>
+<button type="button" class="btn" data-load>Loading</button>
+</div>
+<label class="form-label"><span class="sr-only">Size</span><select data-size class="form-select">
+<option value="0">Zoom</option><option value="32">32 px</option><option value="48">48 px</option>
+</select></label>
+<label class="form-label"><span class="sr-only">Finish</span><select data-coat class="form-select">
+<option value="0">Opal</option><option value="1">Snow</option>
+</select></label>
+<label class="form-label"><span class="sr-only">Pointer</span><select data-mode class="form-select">
+<option value="0">Normal</option><option value="1">Link</option><option value="2">Text</option>
+<option value="3">Working</option><option value="4">Busy</option><option value="5">Precision</option>
+<option value="6">Move</option><option value="7">Horizontal resize</option><option value="8">Vertical resize</option>
+<option value="9">Diagonal resize ↘</option><option value="10">Diagonal resize ↗</option>
+<option value="11">Unavailable</option><option value="12">Alternate</option>
+</select></label>
+<label><span class="sr-only">Trail</span><select data-trail class="form-select"><option value="0">No trail</option><option value="1">Short trail</option><option value="2" selected>Medium trail</option><option value="3">Long trail</option></select></label>
+<label class="form-check"><input class="form-check-input" type="checkbox" data-clicks checked>Click glow</label>
+<label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-effect><span class="form-check-label">Refraction</span></label>
+</div>
+<span class="sr-only" aria-live="polite" data-status></span>
+</div>
+<script>
+(()=>{
+// Geometry and hot spots in a 32px cell. Also used in the browser.
+const spots=[[3,3],[12,3],[16,16],[3,3],[3,3],[16,16],[16,16],[16,16],[16,16],[16,16],[16,16],[16,16],[16,3]];
+// At 32 px the central strokes are exactly two pixels. The single
+// contrasting rim stays outside the opaque core, even at intersections.
+function solidRole(k){return k===2 || (k>=5&&k<=11)}
+// Walk the perimeter, turning one quarter at a time. No connections
+// between subpaths can cut diagonally across the middle of the cross.
+function moveOutline(){
+ const p=new Path2D();
+ p.moveTo(-1,-7.35);
+ for(const [c,s] of [[1,0],[0,1],[-1,0],[0,-1]]){
+  const pt=(x,y)=>[c*x-s*y,s*x+c*y];
+  p.lineTo(...pt(-3.15,-7.35));
+  p.quadraticCurveTo(...pt(-4.62,-7.35),...pt(-3.5,-8.65));
+  p.lineTo(...pt(-.98,-11.63));
+  p.quadraticCurveTo(...pt(0,-12.76),...pt(.98,-11.63));
+  p.lineTo(...pt(3.5,-8.65));
+  p.quadraticCurveTo(...pt(4.62,-7.35),...pt(3.15,-7.35));
+  p.lineTo(...pt(1,-7.35));
+  p.lineTo(...pt(1,-1));
+  p.lineTo(...pt(7.35,-1));
+ }
+ p.closePath();
+ return p;
+}
+function solidGlyph(g,k,white){
+ const ink=white?'#ffffff':'#fbfcff',edge=white?'#697894':'#7885a3';
+ g.save();g.lineJoin='round';g.lineCap='round';
+ function stroke(path,w){
+  const p=typeof path==='string'?new Path2D(path):path;
+  g.strokeStyle=edge;g.lineWidth=w+2;g.stroke(p);
+  g.strokeStyle=ink;g.lineWidth=w;g.stroke(p);
+ }
+ if(k===2)stroke('M12 5 Q15 5 16 6.4 Q17 5 20 5 M16 6.4 V25.6 M12 27 Q15 27 16 25.6 Q17 27 20 27',2);
+ if(k===5)stroke('M16 4 V11 M16 21 V28 M4 16 H11 M21 16 H28',2);
+ if(k===6){
+  g.translate(16,16);
+  const shape=moveOutline();
+  g.strokeStyle=edge;g.lineWidth=2;g.stroke(shape);
+  g.fillStyle=ink;g.fill(shape);
+ }
+ if(k>=7&&k<=10){
+  g.translate(16,16);
+  g.rotate([0,.5,.25,-.25][k-7]*Math.PI);
+  const capped='M-1 -6.3 H-3.95 Q-5.57 -6.3 -4.38 -7.65 L-1.03 -11.58 Q0 -12.84 1.03 -11.58 L4.38 -7.65 Q5.57 -6.3 3.95 -6.3 H1';
+  const path=new Path2D(),cap=new Path2D(capped);
+  const matrices=[{a:0,b:1,c:-1,d:0},{a:0,b:-1,c:1,d:0}];
+  path.rect(-6.3,-1,12.6,2);
+  for(const mat of matrices)path.addPath(cap,{...mat,e:0,f:0});
+  g.strokeStyle=edge;g.lineWidth=2;g.stroke(path);
+  g.fillStyle=ink;g.fill(path);
+ }
+ if(k===11){
+  const p=new Path2D();p.arc(16,16,10.75,0,Math.PI*2);
+  p.moveTo(8.45,8.45);p.lineTo(23.55,23.55);stroke(p,2.5);
+ }
+ g.restore()
+}
+function glyph(g,k,white){
+ if(solidRole(k))return solidGlyph(g,k,white);
+ const dark='#17191f',light='#fcfcff',ink=white?light:dark,rim=white?dark:light;
+ g.save();g.lineJoin='round';g.lineCap='round';
+ function outline(path){
+  const p=new Path2D(path);g.lineWidth=2.24;g.strokeStyle=rim;g.stroke(p);g.fillStyle=ink;g.fill(p)
+ }
+ function arrow(){
+  outline('M 2.15 5.1 C 1.52 2.86 2.98 1.60 5.12 2.18 C 10.08 3.55 17.58 6.08 21.54 7.74 C 25.65 9.46 25.27 13.48 21.42 14.54 L 18.1 15.44 Q 16.02 16.01 15.44 18.10 L 14.54 21.42 C 13.48 25.27 9.46 25.65 7.74 21.54 C 6.08 17.58 3.55 10.08 2.15 5.10 Z')
+ }
+ if(k===0||k===3||k===4)arrow();
+ if(k===1)outline('M9.5 16.6 V5 C9.5 1.05 14.55 1.05 14.55 5 V12.2 C22.2 12.6 24.7 15.2 24.7 19.4 C24.7 25 21.7 28.1 16.7 28.1 C12.8 28.1 10.8 26.8 8.64 23.8 L5.19 18.8 C3.12 15.45 6.6 13.12 9.5 16.6 Z')
+ if(k===12)outline('M14.5 3.26 Q16 1.04 17.5 3.26 L25.05 15.09 Q26.33 17.25 23.81 17.25 H18.73 V26 Q18.73 29 16 29 Q13.27 29 13.27 26 V17.25 H8.19 Q5.67 17.25 6.95 15.09Z')
+ g.restore()
+}
+// One-time lens baking. Solve -Laplacian(u)=1 on the silhouette.
+// h = 2 sqrt(u) produces a rounded cap (a hemisphere on a disk).
+const T=128;
+// Scatter light from the whole silhouette, rather than following the
+// closest edge. Each separable Gaussian is baked once, in the cursor cell.
+function scatter(mask,n,sigma){
+ const radius=Math.ceil(3*sigma),kernel=new Float64Array(radius+1);
+ let total=0;
+ for(let j=0;j<=radius;j++){
+  kernel[j]=Math.exp(-.5*(j/sigma)**2);
+  total+=(j?2:1)*kernel[j];
+ }
+ for(let j=0;j<=radius;j++)kernel[j]/=total;
+ function pass(src){
+  const dest=new Float32Array(n*n);
+  for(let y=0;y<n;y++){
+   const off=n*y;
+   for(let x=0;x<n;x++){
+    const end=Math.min(n-1,x+radius);
+    let sum=0;
+    for(let j=Math.max(0,x-radius);j<=end;j++)sum+=src[off+j]*kernel[Math.abs(x-j)];
+    dest[x*n+y]=sum;
+   }
+  }
+  return dest;
+ }
+ return pass(pass(mask))
+}
+function outerBloom(coat,n,k){
+ const glow=new Uint32Array(n*n);
+ const scale=n/32,mask=Float32Array.from(coat,v=>(v>>>24)/255);
+ const near=scatter(mask,n,2.8*scale),far=scatter(mask,n,5.4*scale);
+ const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+ const rose=[255,104,176],lilac=[171,121,255],mint=[44,212,252];
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const i=y*n+x;
+  // A separate pass behind the opaque native cursor, including its edge.
+  const X=(x+.5)/scale-16,Y=(y+.5)/scale-16,r=Math.hypot(X,Y);
+  // Fade at the cell boundary and leave the precision target open.
+  const edge=smooth((15.875-Math.abs(X))/3.9)*smooth((15.875-Math.abs(Y))/3.9);
+  const gap=k===5?smooth((r-2.4)/3.3):1;
+  const energy=.60*near[i]+.40*far[i];
+  const haze=.555*(1-Math.exp(-4.45*energy))*(.72+.28*smooth(r/9.5));
+  const a=Math.round(255*haze*edge*gap*smooth((18.9-r)/6.8));
+  if(!a)continue;
+  const t=(X*.84+Y*(k===10?-.65:.65))/10.3;
+  const f=smooth(1-Math.abs(t)),end=t<0?rose:mint;
+  const pearl=.34*smooth((near[i]-.23)/.48);
+  const c=j=>Math.round(((end[j]*(1-f)+lilac[j]*f)*(1-pearl)+255*pearl)*a/255);
+  glow[i]=((a<<24)|(c(0)<<16)|(c(1)<<8)|c(2))>>>0;
+ }
+ return glow;
+}
+
+function makeLens(canvas,k){
+ const g=canvas.getContext('2d'),n=T,S=n/32,N=n*n;
+ if(solidRole(k)){
+  // Bypass all surface shaders for line symbols. Keep the core unchanged.
+  const coats=[false,true].map(white=>{
+   canvas.width=canvas.height=n;g.scale(S,S);glyph(g,k,white);
+   const rgba=g.getImageData(0,0,n,n).data,coat=new Uint32Array(N);
+   for(let i=0;i<N;i++){
+    const a=rgba[4*i+3],c=j=>Math.round(a*rgba[4*i+j]/255);
+    coat[i]=((a<<24)|(c(0)<<16)|(c(1)<<8)|c(2))>>>0;
+   }
+   return coat
+  });
+  return {coats,rays:new Uint32Array(N),seam:outerBloom(coats[0],n,k)}
+ }
+ canvas.width=canvas.height=n;g.scale(S,S);glyph(g,k,false);
+ const pix=g.getImageData(0,0,n,n).data;
+ const u=new Float32Array(N),dist=new Float32Array(N),indices=[];
+ const mix=(a,b,f)=>a+(b-a)*f,cl=x=>Math.max(0,Math.min(1,x));
+ const sm=x=>{x=cl(x);return x*x*(3-2*x)};
+ const bell=(x,a,w)=>Math.exp(-((x-a)**2)/(w*w));
+ for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){
+  const i=y*n+x;
+  if(pix[4*i+3]>122){indices.push(i);dist[i]=n}
+ }
+ for(const i of indices)dist[i]=Math.min(1+dist[i-1],1+dist[i-n],1.4142+dist[i-n-1],1.4142+dist[i-n+1]);
+ for(let j=indices.length-1;j>=0;j--){
+  const i=indices[j];dist[i]=Math.min(dist[i],1+dist[i+1],1+dist[i+n],1.4142+dist[i+n-1],1.4142+dist[i+n+1]);
+ }
+ // Successive over-relaxation for a fixed number of iterations.
+ for(let pass=0;pass<148;pass++)for(let j=0;j<indices.length;j++){
+  let i=indices[j];
+  u[i]+=1.79*((1+u[i-1]+u[i+1]+u[i-n]+u[i+n])*.25-u[i]);
+ }
+ function smooth(field,count){
+  let v=field.slice(),buf=new Float32Array(N);
+  for(let k=0;k<count;k++){
+   for(let i=n+1;i<N-n-1;i++)buf[i]=.5*v[i]+.25*(v[i-1]+v[i+1]);
+   for(let i=n+1;i<N-n-1;i++)v[i]=.5*buf[i]+.25*(buf[i-n]+buf[i+n]);
+  }return v
+ }
+ const pool=smooth(u,5),ed=smooth(dist,3);
+ const mask=new Float32Array(N);
+ for(const i of indices)mask[i]=1;
+ const soft=smooth(mask,44);
+ const pointer=k===0||k===3||k===4,loading=k===3||k===4;
+ const angle=new Float32Array(N),hist=new Float64Array(256);
+ const coats=[new Uint32Array(N),new Uint32Array(N)],rays=new Uint32Array(N),seam=new Uint32Array(N);
+ for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){
+  const j=y*n+x,cover=pix[4*j+3]/255;
+  const glow=cl(soft[j]*.77)*sm(Math.min(x,y,n-1-x,n-1-y)/6);
+  if(!cover){
+    if(glow>.005)seam[j]=((Math.round(glow*255)<<16)|0x8080)>>>0;
+    continue
+  }
+  const d=Math.max(0,(ed[j]-.5)/S),h=2*Math.sqrt(pool[j])/S;
+  let nx=(pool[j-1]-pool[j+1])/S,ny=(pool[j-n]-pool[j+n])/S;
+  const inv=1/Math.hypot(nx,ny,h+.001);
+  nx*=inv;ny*=inv;
+  const nz=h*inv,m=Math.hypot(nx,ny);
+  const size=sm((h-1.55)/4.5);
+  // Radial contraction with a small non-linear chromatic offset.
+  const distance=(.53*h+1.23*m)*(1-.26*m*m);
+  const dx=-nx*distance,dy=-ny*distance;
+  const amount=(.21+.77*sm((d-.3)/1.25))*sm((h-.2)/2.7);
+  rays[j]=((Math.round(255*amount*cover)<<24)|(Math.round(255*m)<<16)|
+          (Math.round(128+dx*25)<<8)|Math.round(128+dy*25))>>>0;
+  // Broad white key light, pearl midtones and a softly shaded lower bevel.
+  const X=2*nz*nx,Y=2*nz*ny,Z=2*nz*nz-1;
+  const a=.45*X+.86*Y+.15*Z+.11*X*X;
+  const b=.88*X-.44*Y-.24*Z, q=Math.atan2(ny,nx);
+  const key=bell(a,-.58,.18)*sm((Z+.44)/.66);
+  const strip=bell(b,.74,.10)*sm((.23-a)*1.36);
+  const lower=bell(a,.76,.078)*(.48+.52*sm(.77-b));
+  const haze=bell(a,-.45,.43);
+  const flash=cl(1.1*key+.96*strip+lower);
+  const occlusion=sm((m-.22)/.62),rise=.36*nx+.81*ny;
+  const shade=cl(.06+.35*occlusion+.54*rise+.22*bell(a,.50,.21)*sm((m-.24)*3));
+  const lip=sm((1.6-d)/1.12),hair=sm((.81-d)/.50);
+  const outer=cl(.32+.4*rise+.2*X+.13*Math.sin(3*q-.38));
+  const milky=bell(a,.36,.24)*bell(b,-.14,.63);
+  // A broad internal reflection. Record a weighted polar histogram so the
+  // glint travels smoothly through the tip and around the inside corner.
+  const [cx,cy]=pointer?[10.75,10.75]:k===1?[15.4,18.3]:[16,16];
+  const ax=(x+.5)/S-cx,ay=(y+.5)/S-cy;
+  const polar=(Math.atan2(ay,ax)/(Math.PI*2)+1)%1;
+  const spread=pointer?(loading?1.78:1.52):k===1?1.39:.84;
+  const band=bell(d,1.49+1.04*size+.24*Math.sin(2*q-.7)*size,.79+(spread-.79)*size)
+      *sm((d-.49)/.73)*(.86+.14*size);
+  const channelMask=cl(band*(1-.16*flash))*(k===2||k>4?.78:1);
+  const backing=cl(1.20*cover*channelMask+glow*(1-sm(d/.89)));
+  angle[j]=polar*256;
+  hist[angle[j]&255]+=channelMask*cover;
+  seam[j]=((Math.round(255*cover*channelMask)<<24)|(Math.round(255*backing)<<16))>>>0;
+  for(let c=0;c<2;c++){
+    const snow=c===1;
+    let alpha=cl((snow?.931:.823)+.094*shade+.13*haze+.062*milky+.21*flash+.25*lip+.072*(1-size));
+    alpha=cl(alpha-((snow?.62:.697)+(loading?.05:0))*channelMask);
+    const channels=[0,1,2].map(i=>{
+      const nacre=[.99,.993,1][i]-[.235,.21,.139][i]*shade*(snow?.83:1);
+      let v=nacre+[.018,.005,-.034][i]*milky;
+      const frost=[.935,.972,1][i];
+      v=mix(v,frost,.13*occlusion);
+      v=mix(v,1,cl(.22*haze+.97*flash));
+      const bevel=[.912,.939,1][i]-[.18,.164,.122][i]*outer;
+      v=mix(v,bevel,lip*.92);
+      const contour=[.55,.60,.70][i]-[.24,.248,.218][i]*outer+(snow?.052:0);
+      v=mix(v,contour,hair);
+      return Math.round(255*cl(v)*cover*alpha)
+    });
+    coats[c][j]=((Math.round(255*cover*alpha)<<24)|(channels[0]<<16)|(channels[1]<<8)|channels[2])>>>0;
+  }
+ }
+ const cumulative=new Float64Array(257);
+ for(let i=0;i<256;i++){
+   let w=0;
+   for(let j=-10;j<=10;j++)w+=(11-Math.abs(j))*hist[(i+j)&255];
+   cumulative[i+1]=cumulative[i]+w;
+ }
+ for(let j=0;j<N;j++){
+   if(!(seam[j]>>>24))continue;
+   const t=angle[j],i=Math.min(255,t|0);
+   const arc=mix(cumulative[i],cumulative[i+1],t-i)/Math.max(1,cumulative[256]);
+   const phi=2*Math.PI*mix(t/256,arc,pointer?.86:k===1?.71:.32);
+   seam[j]=(seam[j]|(Math.round(128+127*Math.cos(phi))<<8)|Math.round(128+127*Math.sin(phi)))>>>0
+ }
+ return {coats,rays,seam};
+}
+// Return the inlay behind the pearl in premultiplied form.
+function milkFill(a){
+ return ((Math.round(a*255)<<24)|(Math.round(a*239)<<16)|(Math.round(a*244)<<8)|Math.round(a*255))>>>0;
+}
+function glint(v,dx,dy,level){
+ const band=(v>>>24)/255, base=((v>>>16)&255)/255;
+ if(!band)return milkFill(base);
+
+ const nx=(((v>>8)&255)-128)/127,ny=((v&255)-128)/127;
+ const q=dx*ny-dy*nx,gate=dx*nx+dy*ny;
+ if(gate<=.18)return milkFill(base);
+ const smooth=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+ const along=smooth((gate-.18)*1.72);
+ const light=along*smooth((1.13-Math.abs(q+.09))/.61)*level;
+ const wave=band?light*(.44+.56*smooth((.97-Math.abs(q+.10))/.51)):0;
+ const p=smooth((q+.59)/.58),r=smooth((q+.035)/.51);
+ const hot=.83*(1-smooth(Math.abs(q-.245)/.114));
+ const a=Math.min(1,base+.82*Math.sqrt(band)*wave);
+ const hue=[[255,95,182],[136,84,255],[15,225,255]];
+ let out=Math.round(255*a)<<24;
+ for(let i=0;i<3;i++){
+  const tint=(1-r)*((1-p)*hue[0][i]+p*hue[1][i])+r*hue[2][i];
+  const lit=tint+(255-tint)*hot;
+  const milk=[239,244,255][i];
+  out|=Math.round((milk+(lit-milk)*wave)*a)<<(16-8*i)
+ }
+ return out>>>0
+}
+const root=document.getElementById('glide-pearl-orbit'),get=q=>root.querySelector(q);
+const tail=get('[data-trail]'), clicks=get('[data-clicks]'), tone=document.querySelector('[data-light]');
+let night=true;
+tone.onclick=()=>{night=!night;tone.textContent=night?'Light background':'Dark background';layout()};
+tail.onchange=()=>play(1);clicks.onchange=()=>{tap=null;wake()};
+const canvas=get('canvas'),g=canvas.getContext('2d'),mode=get('[data-mode]'),status=get('[data-status]');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),theme=matchMedia('(prefers-color-scheme: dark)');
+const tau=2*Math.PI,clip=(x,a,b)=>x<a?a:x>b?b:x,sat=x=>x<0?0:x>1?1:x;
+const sqrt=Math.sqrt;
+const ease=x=>(x=sat(x),x*x*(3-2*x)),sin=x=>Math.sin(tau*x);
+let W,H,Z,D,k=0,x=0,y=0,history=[],moved=-1,entered=-10,tap=null,frame=0,last=0,clock=0;
+let show=0,age=0,seen=false,back=null,visible=true,active=false;
+const wake=()=>{if(!frame&&visible)frame=requestAnimationFrame(step)};
+const effect=get('[data-effect]'),coat=get('[data-coat]');
+let gleam=.927,spin=0;
+const sizing=get('[data-size]');
+sizing.addEventListener('change',()=>{show=0;seen=true;layout();status.textContent=+sizing.value?sizing.value+' px':'Zoomed preview'});
+coat.addEventListener('change',()=>{status.textContent=coat.value==='1'?'Snow':'Opal';wake()});
+const layer=()=>document.createElement('canvas');
+const ground=layer(),stroke=layer(),glass=layer(),models=[];
+let backdrop,prepared;
+effect.addEventListener('change',()=>{status.textContent=effect.checked?'Refraction on':'Refraction off';wake()});
+function background(){
+ const w=canvas.width,h=canvas.height;
+ for(const c of [ground,stroke]){c.width=w;c.height=h}
+ const bg=ground.getContext('2d',{willReadFrequently:true}),dark=night;
+ const sky=bg.createLinearGradient(w*.21,0,w*.65,h);
+ [dark?'#141725':'#e0e6f3',dark?'#242d40':'#faf7f6',dark?'#131722':'#e6ebfa'].forEach((v,i)=>sky.addColorStop(i*.5,v));
+ bg.fillStyle=sky;bg.fillRect(0,0,w,h);
+ bg.font='italic '+Math.round(Math.min(w*.31,h*.55))+'px Georgia, "Times New Roman", serif';
+ bg.fillStyle=dark?'#8594b0':'#758099';bg.textAlign='center';
+ const m=bg.measureText('Pearl');
+ bg.fillText('Pearl',w/2,h/2+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2,w*.89);
+ backdrop=bg.getImageData(0,0,w,h).data;
+ prepared=null;
+}
+function prepare(n,z){
+ const index=Number(coat.value);
+ if(prepared&&prepared.k===k&&prepared.n===n&&prepared.index===index)return prepared;
+ const {coats,rays,seam}=models[k]||(models[k]=makeLens(layer(),k));
+ const plate=layer();plate.width=plate.height=T;
+ const pg=plate.getContext('2d'),skin=pg.createImageData(T,T),rgba=skin.data;
+ for(let j=0;j<T*T;j++){
+  let c=coats[index][j];if(solidRole(k)&&!(c>>>24))c=seam[j];const a=c>>>24;
+  if(a){rgba[4*j]=255*((c>>16)&255)/a;rgba[4*j+1]=255*((c>>8)&255)/a;rgba[4*j+2]=255*(c&255)/a;rgba[4*j+3]=a}
+ }
+ pg.putImageData(skin,0,0);
+ if(solidRole(k))return prepared={k,n,index,plate};
+ const shine=layer();shine.width=shine.height=T;
+ const sg=shine.getContext('2d'),reflection=sg.createImageData(T,T);
+ const indices=[];
+ for(let j=0;j<T*T;j++){
+  if(seam[j]>>>24)indices.push(j);
+  else if(seam[j]>>>16){
+   const pixels=reflection.data;
+   pixels[4*j]=239;pixels[4*j+1]=244;pixels[4*j+2]=255;
+   pixels[4*j+3]=(seam[j]>>>16)&255;
+  }
+ }
+ function light(phase,speed){
+  const dx=Math.cos(tau*phase),dy=sin(phase),level=(k===3||k===4)?1:.94+.06*sat(speed*2);
+  const pixels=reflection.data;
+  for(let n=0;n<indices.length;n++){
+    const j=indices[n],v=glint(seam[j],dx,dy,level),a=v>>>24;
+    pixels[4*j+3]=a;
+    if(!a)continue;
+    pixels[4*j]=255*((v>>16)&255)/a;pixels[4*j+1]=255*((v>>8)&255)/a;pixels[4*j+2]=255*(v&255)/a;
+  }
+  sg.putImageData(reflection,0,0);sg.drawImage(plate,0,0);
+  return shine
+ }
+ glass.width=glass.height=n;
+ const gc=glass.getContext('2d'),img=gc.createImageData(n,n);
+ const fields=new Float32Array(n*n*7);let count=0;
+ function value(x,y){return rays[(y<0?0:y>=T?T-1:y)*T+(x<0?0:x>=T?T-1:x)]}
+ function read(a,b,c,d,rx,ry,shift){
+  const u=(a>>>shift)&255,v=(b>>>shift)&255,s=(c>>>shift)&255,t=(d>>>shift)&255;
+  return (u+(v-u)*rx)*(1-ry)+(s+(t-s)*rx)*ry
+ }
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+  const u=(i+.5)*T/n-.5,v=(j+.5)*T/n-.5;
+  const a=Math.floor(u),b=Math.floor(v),rx=u-a,ry=v-b;
+  const p=value(a,b),q=value(a+1,b),r=value(a,b+1),s=value(a+1,b+1);
+  const alpha=read(p,q,r,s,rx,ry,24);
+  if(alpha<8)continue;
+  const dx=(read(p,q,r,s,rx,ry,8)-128)*.04,dy=(read(p,q,r,s,rx,ry,0)-128)*.04;
+  const m=read(p,q,r,s,rx,ry,16)/255,pr=.012+.018*m;
+  fields[count++]=(j*n+i)*4;fields[count++]=i+dx*z;fields[count++]=j+dy*z;
+  fields[count++]=dx*z*pr;fields[count++]=dy*z*pr;
+  fields[count++]=.49*dx+.84*dy-1.46;fields[count++]=m;
+  img.data[(j*n+i)*4+3]=alpha;
+ }
+ return prepared={k,n,index,plate,light,img,gc,fields,count};
+}
+// Each extra role uses the same 1x/2x pixels and hot spot as Chrome.
+const images = new Map();
+for(const {label,hotspot,sources} of {{roles}}){
+ const id=spots.push(hotspot)-1;
+ mode.add(new Option(label,String(id)));
+ images.set(id,sources.map(src=>{
+  const image=new Image();
+  image.onload=wake;
+  image.src=src;
+  return image;
+ }));
+}
+function drawLens(){
+ const z=Z*D,n=Math.round(32*z),ox=Math.round(x*D-spots[k][0]*z),oy=Math.round(y*D-spots[k][1]*z);
+ if(images.has(k)){
+  const image=images.get(k)[n>32?1:0];
+  if(image.naturalWidth)g.drawImage(image,ox/D,oy/D,n/D,n/D);
+  return;
+ }
+ const {plate,light,img,gc,fields:f,count}=prepare(n,z);
+ if(solidRole(k)){g.save();g.imageSmoothingQuality="high";g.drawImage(plate,ox/D,oy/D,n/D,n/D);g.restore();return}
+ const stride=canvas.width,lines=canvas.height,off=stride*4;
+ function scene(u,v,c){
+  u=clip(u,0,stride-1.001);v=clip(v,0,lines-1.001);
+  const a=u|0,b=v|0,px=u-a,py=v-b,i=(stride*b+a)*4+c;
+  return (backdrop[i]*(1-px)+backdrop[i+4]*px)*(1-py)+(backdrop[i+off]*(1-px)+backdrop[i+off+4]*px)*py
+ }
+ if(effect.checked){
+  const rgba=img.data,phase=.46*sin(x*.00091+y*.0006)+.24*sin(y*.00115-x*.00029);
+  for(let i=0;i<count;i+=7){
+   const ind=f[i],u=ox+f[i+1],v=oy+f[i+2],a=f[i+3],b=f[i+4],e=f[i+5]+phase;
+   const m=f[i+6]*sat(1-6*e*e),light=m*m*156/256;
+   rgba[ind]=scene(u+a,v+b,0)*(1-light)+243*light;
+   rgba[ind+1]=scene(u,v,1)*(1-light)+251*light;
+   rgba[ind+2]=scene(u-a,v-b,2)*(1-light)+255*light;
+  }
+  gc.putImageData(img,0,0);
+  g.drawImage(glass,ox/D,oy/D,n/D,n/D);
+ }
+ g.drawImage(light(gleam,spin),ox/D,oy/D,n/D,n/D);
+
+}
+
+function center(){
+ if(images.has(k))return [W*.5+(spots[k][0]-16)*Z,H*.5+(spots[k][1]-16)*Z];
+ const [u,v]=(k===0||k===3||k===4)?[9.9,9.9]:k===1?[3,12]:k===12?[0,12]:[0,0];
+ return [W*.5-u*Z,H*.5-v*Z]
+}
+function layout(){
+ W=canvas.clientWidth;H=canvas.clientHeight;Z=(+sizing.value/32)||Math.min(5.6,W/79,H/64);D=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);g.setTransform(D,0,0,D,0,0);
+ if(W&&H)background();
+ [x,y]=center();history=[];tap=back=null;wake()
+}
+function setMode(id){
+ coat.disabled=effect.disabled=images.has(id);
+ k=id;mode.value=String(k);entered=clock;history=[];moved=-2;tap=back=null;
+ [x,y]=center();wake()
+}
+function press(button){
+ tap={button,x,y,at:clock};
+ if(!reduced.matches&&![2,4,5].includes(k))spin=Math.max(spin,button===2?1.78:1.21);
+ status.textContent=button===2?'Cyan right click':'Pink left click';wake()
+}
+function play(id){
+ seen=true;show=id;age=0;last=0;active=false;
+ setMode(id===4?3:0);
+ if(id===2||id===3){clicks.checked=true;press(id-1)}
+ if(id===1)status.textContent='Gliding';
+ if(id===4)status.textContent='Working and busy';
+ wake()
+}
+get('[data-slide]').addEventListener('click',()=>play(1));
+get('[data-left]').addEventListener('click',()=>play(2));
+get('[data-right]').addEventListener('click',()=>play(3));
+get('[data-load]').addEventListener('click',()=>play(4));
+mode.addEventListener('change',()=>{seen=true;show=0;setMode(+mode.value)});
+function pointer(e){
+ seen=true;show=0;back=null;const r=canvas.getBoundingClientRect(),spot=spots[k];
+ const X=clip(e.clientX-r.left,spot[0]*Z+1,W-(32-spot[0])*Z-1);
+ const Y=clip(e.clientY-r.top,spot[1]*Z+1,H-(32-spot[1])*Z-1);
+ if(!last||Math.hypot(X-x,Y-y)>W*.45){history=[];moved=clock}
+ x=X;y=Y;wake()
+}
+canvas.addEventListener('pointermove',pointer);
+canvas.addEventListener('pointerdown',e=>{
+ pointer(e);active=true;press(e.button===2?2:1);
+ try{canvas.setPointerCapture(e.pointerId)}catch{}
+});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{active=false});
+canvas.addEventListener('pointerleave',()=>{
+ if(!active&&!show&&!reduced.matches){back={x,y,t:clock};wake()}
+});
+function record(dt){
+ const d=history.length?Math.hypot(x-history[0].x,y-history[0].y)/Z:0;
+ const speed=Math.min(.88,d/(390*Math.max(.001,dt)));
+ if(k===3||k===4)spin=k===3?60/72:60/48;
+ else spin+=(speed-spin)*dt/((speed>spin?.055:.127)+dt);
+ if(spin<.005||reduced.matches)spin=0;
+ gleam=(gleam+spin*dt)%1;
+ if(history.length&&Math.hypot(x-history[0].x,y-history[0].y)>.01)moved=clock;
+ history.unshift({x,y,t:clock});
+ while(history.length>72||history.length>2&&history[history.length-2].t<clock-.18)history.pop()
+}
+function trail(){
+ const setting=+tail.value,life=[0,.081,.124,.17][setting],reach=[0,66,107,153][setting];if(!setting)return;
+ if(![0,1,3,4,6,12].includes(k)||history.length<2||clock-moved>=life||reduced.matches)return;
+ const anchor=k===1?[1,12]:k===6?[0,0]:k===12?[0,10]:[8.4,8.4];
+ const U=anchor[0]*Z,V=anchor[1]*Z;
+ const line=[{x:x+U,y:y+V,f:0,u:0}];let s=0;
+ for(let i=1;i<history.length;i++){
+  const a=history[i-1],b=history[i],dt=a.t-b.t,age=clock-a.t,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)/Z;
+  if(age>=life||s>=reach)break;
+  if(d<.001)continue;
+  const part=Math.min(1,(reach-s)/d,(life-age)/Math.max(dt,.000001)),m=1+Math.floor(part*d/4);
+  for(let j=1;j<=m;j++){
+   const u=part*j/m;
+   line.push({x:a.x+dx*u+U,y:a.y+dy*u+V,u:s+d*u,f:sat(Math.max((s+d*u)/reach,(age+dt*u)/life))})
+  }
+  s+=d*part;if(part<1)break
+ }
+ if(s<1||line.length<2)return;
+ for(let j=0;j<3;j++){
+  let prev=line[0];
+  for(let i=1;i<line.length-1;i++){
+   let p=line[i],n=line[i+1];line[i]={x:.46*p.x+.27*(prev.x+n.x),y:.46*p.y+.27*(prev.y+n.y),f:p.f,u:p.u};prev=p
+  }
+ }
+ const pulse=.40+.185*sin(gleam+.08),power=ease(s/24)*(1-ease((clock-moved)/life)),z=Z*D;
+ let l=W*D,r=0,t=H*D,b=0;
+ for(const p of line){
+  p.x*=D;p.y*=D;p.u/=s;p.f=(1-p.f)*(1-.26*p.f)*power;
+  l=Math.min(l,p.x);r=Math.max(r,p.x);t=Math.min(t,p.y);b=Math.max(b,p.y);
+ }
+ const ox=Math.max(0,Math.floor(l-z*10.5)),oy=Math.max(0,Math.floor(t-z*10.5));
+ const w=Math.min(canvas.width,Math.ceil(r+z*10.5))-ox,h=Math.min(canvas.height,Math.ceil(b+z*10.5))-oy;
+ if(w<=0||h<=0)return;
+ const img=g.createImageData(w,h),pixels=img.data;
+ for(let j=1;j<line.length;j++){
+  const a=line[j-1],c=line[j],dx=c.x-a.x,dy=c.y-a.y,inv=1/Math.max(.00001,dx*dx+dy*dy),pad=(3.8+6.5*a.f)*z+1,norm=sqrt(inv)/z;
+  const x0=Math.max(ox,Math.floor(Math.min(a.x,c.x)-pad)),x1=Math.min(ox+w,Math.ceil(Math.max(a.x,c.x)+pad));
+  const y0=Math.max(oy,Math.floor(Math.min(a.y,c.y)-pad)),y1=Math.min(oy+h,Math.ceil(Math.max(a.y,c.y)+pad));
+  for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+   const u=i+.5-a.x,v=j+.5-a.y,f=sat((u*dx+v*dy)*inv),q=a.f+(c.f-a.f)*f;
+   const X=u-dx*f,Y=v-dy*f,d=sqrt(X*X+Y*Y)/z,width=.40+3.98*q;
+   const spread=3.15+2.55*q;
+   if(d>=width+spread)continue;
+   const core=.95*q*ease((width-d+.82)/1.74);
+   const fall=ease((width+spread-d)/(spread+1.18));
+   const haze=.31*q*(.64+.36*q)*fall*fall;
+   const outside=(u*dx+v*dy-f*(dx*dx+dy*dy))*norm;
+   const join=1-ease(Math.abs(outside)/(width+1.5));
+   const alpha=Math.round(255*(core+(1-core)*haze)*join);
+   const off=((j-oy)*w+i-ox)*4;
+   if(alpha<=pixels[off+3])continue;
+   const t=(dx*v-dy*u)*norm/Math.max(width,.88);
+   const edge=Math.abs(t),shine=1-ease(Math.abs(a.u+(c.u-a.u)*f-pulse)/.46);
+   const gain=ease((edge-.24)/.54)*(.76+.24*shine);
+   const lilac=ease((edge-.72)/.72);
+   pixels[off]=255-(t<0?76*lilac:118)*gain;
+   pixels[off+1]=255-(t<0?117:28)*gain;
+   pixels[off+2]=255-(t<0?65*(1-lilac):0)*gain;
+   pixels[off+3]=alpha;
+  }
+ }
+ stroke.getContext("2d").putImageData(img,ox,oy);g.drawImage(stroke,ox,oy,w,h,ox/D,oy/D,w/D,h/D)
+}
+function glaze(p,i,rim,glow,q,alpha){
+ const x=ease((q+.59)/.58),y=ease((q+.035)/.51),hot=.83*(1-ease(Math.abs(q-.245)/.114));
+ const red=(255-119*x)*(1-y)+15*y,green=(95-11*x)*(1-y)+225*y,blue=182+73*(x+(1-x)*y);
+ p[i]=(255-109*rim)*(1-glow)+(red+(255-red)*hot)*glow;
+ p[i+1]=(255-101*rim)*(1-glow)+(green+(255-green)*hot)*glow;
+ p[i+2]=(255-79*rim)*(1-glow)+(blue+(255-blue)*hot)*glow;
+ p[i+3]=255*alpha;
+}
+function arc(X,Y,r,th,start,span,glimmer,alpha){
+ if(alpha<=.005||span<=0)return;
+ const h=Math.min(span,1)*.5,axis=tau*(start+h),cx=X*D,cy=Y*D;
+ const radius=r*D*Z,pen=th*Z*D,blur=Math.max(.8,pen*.81),pad=radius+pen+blur+1;
+ const ax=Math.cos(axis),ay=Math.sin(axis),gate=Math.cos(h*tau);
+ const xa=radius*Math.cos(start*tau),ya=radius*sin(start);
+ const xb=radius*Math.cos((start+span)*tau),yb=radius*sin(start+span);
+ const lx=Math.cos(glimmer*tau),ly=sin(glimmer);
+ const ox=Math.max(0,Math.floor(cx-pad)),oy=Math.max(0,Math.floor(cy-pad));
+ const w=Math.min(canvas.width,Math.ceil(cx+pad))-ox,hgt=Math.min(canvas.height,Math.ceil(cy+pad))-oy;
+ if(w<=0||hgt<=0)return;
+ const img=g.createImageData(w,hgt);
+ for(let j=0;j<hgt;j++)for(let i=0;i<w;i++){
+  const dx=ox+i+.5-cx,dy=oy+j+.5-cy,l=sqrt(dx*dx+dy*dy);
+  let dist=Math.abs(l-radius);
+  if(dist>pen+blur+1)continue;
+  if(span<.999&&ax*dx+ay*dy<l*gate)dist=Math.min(Math.hypot(dx-xa,dy-ya),Math.hypot(dx-xb,dy-yb));
+  const cov=alpha*(.76*sat(pen+.5-dist)+.24*ease((pen+blur+.5-dist)/(blur+.6)));
+  if(cov<.003)continue;
+  const edge=ease((dist/pen-.49)/.72),t=(dy*lx-dx*ly)/Math.max(.01,l);
+  const q=radius?t/(span>=.99?.69:clip(span*1.58,.12,.54)):glimmer;
+  const glow=!radius?.37:dx*lx+dy*ly>0?.61*ease((1-Math.abs(q))/.52):0;
+  glaze(img.data,(j*w+i)*4,.94*edge,glow*(1-.59*edge),q*.74,cov);
+ }
+ stroke.getContext('2d').putImageData(img,ox,oy);
+ g.drawImage(stroke,ox,oy,w,hgt,ox/D,oy/D,w/D,hgt/D)
+}
+// Same normalised light falloff, colours and timing as the native renderer.
+function halo(X,Y,right,u,travel){
+ if(u<=0||u>=1||travel>=62)return;
+ const gain=ease(u/.115)*(1-ease((u-.17)/.83))*(1-ease((travel-12)/50));
+ if(gain<.003)return;
+ const v=1-u,open=right?1-v*v*(1+.80*u):1-v*v*v;
+ const radius=(right?10.6:12.1)*open,outer=(right?6.2:5.1)+4.6*open;
+ const inner=outer+.95+1.3*(1-open),z=Z*D,pad=(radius+outer)*z+1;
+ const a=right?[168,132,255]:[255,115,173],b=right?[57,223,223]:[153,106,255];
+ const cx=X*D,cy=Y*D;
+ const ox=Math.max(0,Math.floor(cx-pad)),oy=Math.max(0,Math.floor(cy-pad));
+ const w=Math.min(canvas.width,Math.ceil(cx+pad))-ox,h=Math.min(canvas.height,Math.ceil(cy+pad))-oy;
+ if(w<=0||h<=0)return;
+ const img=g.createImageData(w,h),p=img.data;
+ function bell3(v){const s=Math.max(0,1-v*v);return s*s*s}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const dx=(ox+x+.5-cx)/z,dy=(oy+y+.5-cy)/z,r=sqrt(dx*dx+dy*dy),diff=r-radius;
+  const soft=bell3(diff/(diff<0?inner:outer)),alpha=gain*(.54*soft+.12*bell3(r/(radius+outer)));
+  if(alpha<.002)continue;
+  const q=ease(.5+(.86*dx-.5*dy)/(12+12*open)),i=4*(y*w+x);
+  for(let c=0;c<3;c++)p[i+c]=a[c]+(b[c]-a[c])*q;
+  p[i+3]=255*alpha
+ }
+ stroke.getContext('2d').putImageData(img,ox,oy);
+ g.drawImage(stroke,ox,oy,w,h,ox/D,oy/D,w/D,h/D)
+}
+function paint(){
+ g.drawImage(ground,0,0,W,H);trail();
+ const t=clock-entered,right=tap&&tap.button===2;
+ const u=tap?(clock-tap.at)/(right?.355:.295):2;
+ if(clicks.checked&&u<1&&![2,4,5].includes(k)){
+  halo(tap.x,tap.y,right,u,Math.hypot(x-tap.x,y-tap.y)/Z)
+ }else if(t<.215&&(k===1||k===12)){
+  const entry=t/.215;
+  arc(x,y,5+3*ease(entry),1.13,.568,.36,.568+.36*entry,sin(.5*entry))
+ }
+ drawLens()
+}
+function automatic(dt){
+ age+=dt;
+ if(show===1){
+  const e=(a,b)=>ease((age-a)/(b-a));
+  let u=.88*e(.06,.52)-1.82*e(.56,.99)+1.55*e(1.06,1.46)-.61*e(1.57,2.00);
+  let p=center();x=p[0]+u*(W-27*Z)*.45;y=p[1]+Math.sin(u*4.5)*(H-27*Z)*.36;
+  if(age>2.03)show=0;
+ }else if(show===4){
+  if(k===3&&age>=1.5)setMode(4);
+  if(age>=3.02){setMode(0);show=0;status.textContent='Ready'}
+ }else if(age>.41)show=0;
+}
+function step(ms){
+ frame=0;if(!W||!H||!visible)return;
+ let dt=last?clip((ms-last)/1000,.001,.055):1/120;last=ms;
+ let n=show===1?Math.ceil(dt*160):1;
+ for(let j=0;j<n;j++){
+  clock+=dt/n;
+  if(show)automatic(dt/n);
+  if(back){
+   let f=ease((clock-back.t-.12)/.37),c=center();
+   x=back.x+(c[0]-back.x)*f;y=back.y+(c[1]-back.y)*f;if(f>=1)back=null
+  }
+  record(dt/n)
+ }
+ paint();
+ if(show||back||spin||clock-entered<.23||clock-moved<.18||(tap&&clock-tap.at<.38))wake();else last=0;
+}
+new ResizeObserver(layout).observe(canvas);theme.addEventListener('change',layout);layout();canvas.setAttribute('data-ready','');
+if(typeof IntersectionObserver!=='undefined'){
+ const io=new IntersectionObserver(rows=>{
+  visible=rows.some(r=>r.isIntersecting);
+  if(visible){if(!seen&&!reduced.matches)play(1);else wake()}
+ });io.observe(canvas)
+}
+
+})();
+</script>
+<footer><p>Choose a pointer, then move and click inside the preview. Try Column divider for the ChatGPT sidebar or Loading for an animated highlight.</p><p>Finish and refraction apply to desktop pointers. Refraction samples only this canvas. To use the matching cursors on ChatGPT, follow Browser/INSTALL.txt in your ZIP.</p></footer><section style="margin:32px auto 8px;max-width:800px">
+<h2 style="font-size:18px;font-weight:550">One continuous trail</h2>
+<p>At 32, 64 and 96 px, pink and cyan highlights follow the curve of the white trail.</p>
+<img style="display:block;width:100%;border-radius:14px;margin:14px 0" alt="Curved trails on light and dark backgrounds" width="800" src="{{trail}}">
+<h2 style="font-size:18px;font-weight:550">Fine pointers</h2>
+<p>Each background shows 32 px and 64 px pointers, with a moving arrow on the right.</p>
+<img style="display:block;width:100%;border-radius:14px;margin:14px 0" alt="Fine pointers and a white tapered trail on light and dark backgrounds" width="800" src="{{fine}}">
+<p>Rendered by the 6.0.4 desktop engine. Windows may add its own effects. The interactive area above is a browser simulation.</p>
+</section><section id="scheme" style="margin:34px auto 8px;max-width:800px">
+<h2 style="font-size:22px;font-weight:600">Classic · Optional Windows cursor theme</h2>
+<p>The 15 static pointers and 2 animated pointers below work without a background app. The theme includes 32, 40, 48, 64 and 96 px sizes.</p>
+<img alt="All 17 cursors on dark and light backgrounds" style="display:block;width:100%;border-radius:14px;margin:14px 0" src="{{pointers}}">
+<p>For Classic only, extract the Classic ZIP and right-click <b>Install.inf</b> to install. Run <b>main.cpl</b> and select <b>Glide Pearl</b> on the Pointers tab.</p>
+</section>
+<footer><p>Glide Pearl 6.0.4 &nbsp; · &nbsp; Design and implementation assistance by ChatGPT 6.3 Astra.</p></footer>
+</body>
+</html>

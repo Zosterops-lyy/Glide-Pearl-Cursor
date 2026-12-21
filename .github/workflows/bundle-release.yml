@@ -1,0 +1,61 @@
+name: Package Glide Pearl
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bundle-release.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'Zosterops-lyy/Glide-Pearl-Cursor' && github.event.head_commit.message == 'Bundle Glide Pearl for Windows and macOS'
+    runs-on: macos-15
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Retrieve and verify the two original native builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir inputs
+          gh release download v6.0.4 -p Glide-Pearl-6.0.4-Full-x64.zip -D inputs
+          gh release download mac-v1.0.0 -p Glide-Pearl-Mac-1.0.0.zip -D inputs
+          cd inputs
+          shasum -a 256 -c <<'SUMS'
+          6c9c92e86c93a968798510543f8b7b5d4d6fead4b1c7fb03d6c33627b6986204  Glide-Pearl-6.0.4-Full-x64.zip
+          07166b1777e9807e66fd82fe3f2560c759f5308359040e9b674a29728ac45878  Glide-Pearl-Mac-1.0.0.zip
+          SUMS
+      - name: Package all editions and verify the original app signature
+        run: |
+          set -euo pipefail
+          python3 tools/package.py bundle inputs dist
+          (cd dist && shasum -a 256 -c SHA256SUMS.txt)
+          ditto -x -k dist/Glide-Pearl-Mac-1.0.0.zip "$RUNNER_TEMP/check"
+          codesign --verify --strict --verbose=2 "$RUNNER_TEMP/check/Glide Pearl for Mac/Glide Pearl Motion.app"
+          unzip -p dist/Glide-Pearl-6.0.4-Full-x64.zip "Glide Pearl/Preview.html" | cmp - dist/Preview.html
+      - name: Publish the Windows and Mac downloads together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          Pearl-white pointers with a single curved trail and soft click glows.
+
+          | Platform | Trail and click effects | Theme only |
+          | --- | --- | --- |
+          | Windows | Full 6.0.4 · x64 ZIP | Classic 6.0.4 · ZIP |
+          | macOS 12+ | Motion + Theme 1.0.0 · Preview ZIP | Glide-Pearl.cape |
+
+          Download the ZIP for your platform and extract it. Each ZIP includes the Browser folder for optional ChatGPT cursors in Chrome. Open Preview.html locally to try the pointers.
+
+          Windows Full is unsigned. The Mac preview is ad hoc signed and has no Apple notarization. Keep security protections enabled.
+
+          [Installation and previews](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads) · [Windows controls](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/blob/main/windows/README.txt) · [Mac setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/macOS)
+          NOTES
+          gh release create glide-pearl-6.0.4 dist/* --target "$GITHUB_SHA" --title 'Glide Pearl · Windows and macOS' --notes-file notes.md --latest

@@ -1,4 +1,4 @@
-GLIDE PEARL   /   CHATGPT IN CHROME   /   1.0.1
+GLIDE PEARL   /   CHROME
 
 This optional cursor theme runs only on https://chatgpt.com/.
 It works on Windows and macOS independently of the desktop app.
@@ -9,8 +9,8 @@ It works on Windows and macOS independently of the desktop app.
 4. Reload ChatGPT. Hover over its sidebar divider and drag it.
 5. To remove, select Remove on the extension card and reload ChatGPT.
 
-Updating from 1.0.0? Replace the files in your existing Browser folder,
-then reload the extension and refresh the page. Keep just one copy.
+To update, replace the files in your existing Browser folder,
+then reload the extension and refresh the page.
 
 Install only one copy. If local extensions are restricted, keep the
 policy in place. The main desktop theme works independently.

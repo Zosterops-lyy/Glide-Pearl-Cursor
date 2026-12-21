@@ -28,6 +28,7 @@ iconutil -c icns "$icons" -o "$resources/GlidePearl.icns"
 cp Motion/Info.plist "$app/Contents/"
 cp Glide-Pearl.cape ../LICENSE "$resources/"
 cp Glide-Pearl.cape ../LICENSE README.md "$dir/"
+python3 ../tools/package.py browser "$dir"
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict --verbose=2 "$app"
 
