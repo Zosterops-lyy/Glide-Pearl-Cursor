@@ -6,7 +6,7 @@ permissions:
 jobs:
   package:
     if: github.repository == 'Zosterops-lyy/Glide-Pearl-Cursor' && github.ref == 'refs/heads/main'
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
       contents: write
@@ -28,13 +28,23 @@ jobs:
           6c9c92e86c93a968798510543f8b7b5d4d6fead4b1c7fb03d6c33627b6986204  Glide-Pearl-6.0.4-Full-x64.zip
           07166b1777e9807e66fd82fe3f2560c759f5308359040e9b674a29728ac45878  Glide-Pearl-Mac-1.0.0.zip
           SUMS
-      - name: Package all editions and verify the original app signature
+      - name: Package all editions and compare native files to the pinned builds
         run: |
           set -euo pipefail
           python3 tools/package.py bundle inputs dist
           (cd dist && shasum -a 256 -c SHA256SUMS.txt)
-          ditto -x -k dist/Glide-Pearl-Mac-1.0.0.zip "$RUNNER_TEMP/check"
-          codesign --verify --strict --verbose=2 "$RUNNER_TEMP/check/Glide Pearl for Mac/Glide Pearl Motion.app"
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          for src in Path('inputs').glob('*.zip'):
+              with ZipFile(src) as old, ZipFile(Path('dist') / src.name) as new:
+                  def native(z):
+                      return {f.filename: (z.read(f), f.external_attr)
+                              for f in z.infolist()
+                              if '.app/' in f.filename or f.filename.endswith('.exe')}
+                  if not native(old) or native(old) != native(new):
+                      raise SystemExit(f'Native payload changed in {src.name}')
+          PY
           unzip -p dist/Glide-Pearl-6.0.4-Full-x64.zip "Glide Pearl/Preview.html" | cmp - dist/Preview.html
       - name: Publish the Windows and Mac downloads together
         env:
