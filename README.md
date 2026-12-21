@@ -8,12 +8,12 @@ A pearl-white cursor theme for Windows and macOS. A single ribbon of light follo
 
 | Platform | Trail and click effects | Theme only |
 | --- | --- | --- |
-| Windows 10 (2004+) and 11 | [Full 6.0.4 · x64 ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-6.0.4-Classic.zip) |
-| macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · Preview ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl.cape) |
+| Windows 10 (2004+) and 11 | [Full 6.0.4 · x64 ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl-6.0.4-Classic.zip) |
+| macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · Preview ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl.cape) |
 
 Both themes include animated loading highlights. Full and Motion add a trail and click feedback. Each ZIP includes [optional setup for web apps](browser/#install).
 
-[Download the interactive preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Preview.html) · [Windows setup](#windows) · [Mac setup](#macos) · [Checksums](SHA256SUMS.txt)
+[Download the interactive preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Preview.html) · [Windows setup](#windows) · [Mac setup](#macos) · [Checksums](SHA256SUMS.txt)
 
 <details>
 <summary>See the pointers on light and dark backgrounds</summary>

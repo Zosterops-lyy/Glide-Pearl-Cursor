@@ -2,7 +2,7 @@
 
 **1.0.0 preview · macOS 12 or later · Apple silicon and Intel**
 
-[Download for Mac](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-Mac-1.0.0.zip) · [Theme only](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl.cape) · [Windows downloads](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads)
+[Download for Mac](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl-Mac-1.0.0.zip) · [Theme only](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl.cape) · [Windows downloads](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads)
 
 The ZIP includes a menu bar app for motion and a separate theme for the pointers. You can use either part on its own.
 
