@@ -6,7 +6,7 @@ A pearl-white cursor theme for **Windows and macOS**. A single ribbon of pink an
 
 | Platform | With trail and click effects | Theme only |
 | --- | --- | --- |
-| Windows 10 (2004+) or 11 · x64 | [Full 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Glide-Pearl-6.0.4-Classic.zip) |
+| Windows 10 (2004+) or 11 · x64 | [Full 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Glide-Pearl-6.0.4-Classic.zip) |
 | macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl.cape) |
 
 Choose **With trail and click effects** for motion that follows your mouse. **Theme only** keeps the pearl pointers and loading animations. The Mac edition is a preview and uses a separate cursor manager for the theme.
@@ -15,9 +15,11 @@ Choose **With trail and click effects** for motion that follows your mouse. **Th
 
 ## ChatGPT in Chrome
 
-[Get the optional web pointers for Windows and macOS](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Glide-Pearl-ChatGPT-1.0.0.zip) · [Setup and privacy](browser/)
+[Web pointers 1.0.1 for Windows and macOS](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Glide-Pearl-ChatGPT-1.0.1.zip) · [Setup and privacy](browser/)
 
 ![Eleven web pointers on dark and light backgrounds](docs/browser.png)
+
+The hands and three action arrows share the main pointer’s pearl finish. The six fine symbols keep their solid white strokes and soft glow. [Update from 1.0.0](browser/#update-from-100) by replacing the browser files.
 
 Chrome has dedicated column and row cursors. For the ChatGPT sidebar, extract the ZIP, open `chrome://extensions`, enable **Developer mode** and choose **Load unpacked → Browser**. Reload ChatGPT. Keep the folder in place. Both Windows packages include the same folder, so you only need one copy.
 
@@ -35,7 +37,7 @@ Full applies 13 standard cursors and tries Help, Handwriting, Location and Perso
 
 Full is unsigned. If Windows blocks it, keep protections enabled. You can try [Classic](#classic) if your device permits custom pointers.
 
-[Setup, shortcuts and removal](windows/README.txt) · [Interactive Windows preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Preview.html) · [Full release notes](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/tag/v6.0.4)
+[Setup, shortcuts and removal](windows/README.txt) · [Interactive Windows preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Preview.html) · [Full release notes](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/tag/v6.0.4)
 
 ### Classic
 
