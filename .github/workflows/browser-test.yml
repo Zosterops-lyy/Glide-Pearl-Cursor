@@ -1,0 +1,18 @@
+name: Browser pointer tests
+on:
+  push:
+    branches: [main]
+    paths: ['browser/**', '.github/workflows/browser-test.yml']
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - run: npx playwright install chromium
+      - run: node browser/test.cjs
