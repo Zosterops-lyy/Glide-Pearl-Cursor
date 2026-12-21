@@ -12,14 +12,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Test and build the universal app
-        run: bash macOS/build.sh
+        run: bash macOS/Motion/build.sh
       - name: Verify and launch the packaged app
         run: |
           set -euo pipefail
           ditto -x -k macOS/build/Glide-Pearl-Mac-1.0.0.zip "$RUNNER_TEMP/unpacked"
-          app="$RUNNER_TEMP/unpacked/Glide Pearl for Mac/Glide Pearl Motion.app"
+          app="$RUNNER_TEMP/unpacked/Glide Pearl for macOS/Glide Pearl Motion.app"
           codesign --verify --strict --verbose=2 "$app"
-          cmp macOS/Glide-Pearl.cape "$app/Contents/Resources/Glide-Pearl.cape"
+          cmp macOS/Theme/Glide-Pearl.cape "$app/Contents/Resources/Glide-Pearl.cape"
           python3 -c 'import subprocess,sys; subprocess.run([sys.argv[1],"--smoke-test"],timeout=25,check=True)' "$app/Contents/MacOS/GlidePearlMotion"
       - name: Save the Mac build
         uses: actions/upload-artifact@v4

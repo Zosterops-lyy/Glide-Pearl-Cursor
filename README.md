@@ -1,68 +1,58 @@
 # Glide Pearl
 
-A pearl-white cursor theme for Windows and macOS. A single ribbon of light follows the curve of your movement and fades as you stop. Left and right clicks glow pink and cyan.
-
-![A single curved trail, soft click glows and a moving highlight on the loading pointer](docs/motion.gif)
+Pearl-white cursors for Windows and macOS. A single ribbon of light follows each turn and fades when you stop. Left and right clicks glow pink and cyan.
 
 ## Downloads
 
-| Platform | Trail and click effects | Theme only |
+| Windows | macOS |
+| :---: | :---: |
+| [![Windows motion preview](Windows/Motion/motion.gif)](Windows/) | [![macOS motion preview](macOS/Motion/motion.gif)](macOS/) |
+| Windows 10 (2004+) or 11 · x64 | macOS 12+ · Intel or Apple silicon |
+| **[Full · ZIP][win]** | **[Motion + Theme · ZIP][mac]** |
+| [Theme only · Classic ZIP][classic] | [Theme only · Cape][cape] |
+| [Setup and controls](Windows/) · 6.0.4 | [Setup and controls](macOS/) · 1.0.0 preview |
+
+Both themes include animated loading pointers. Choose **Full** or **Motion + Theme** for trails and click effects. On macOS, apply the theme in a compatible cursor manager.
+
+[Interactive preview][preview] · [Web app setup](browser/#install) · [Checksums](SHA256SUMS.txt)
+
+## Setup
+
+| | [Windows](Windows/) | [macOS](macOS/) |
 | --- | --- | --- |
-| Windows 10 (2004+) and 11 | [Full 6.0.4 · x64 ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl-6.0.4-Classic.zip) |
-| macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · Preview ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Glide-Pearl.cape) |
+| **Motion** | Open **Glide.exe** and choose **Apply to Windows**. | Move **Glide Pearl Motion.app** to Applications and open it. |
+| **Theme** | Full applies the theme. For Classic, install **Install.inf** and select **Glide Pearl** in Mouse Properties. | Import **Glide-Pearl.cape** in your cursor manager and apply **Glide Pearl**. |
+| **Controls** | Use the system tray to adjust or pause effects. | Use the menu bar to adjust or pause effects. |
 
-Both themes include animated loading highlights. Full and Motion add a trail and click feedback. Each ZIP includes [optional setup for web apps](browser/#install).
-
-[Download the interactive preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r2/Preview.html) · [Windows setup](#windows) · [Mac setup](#macos) · [Checksums](SHA256SUMS.txt)
+Windows Full is unsigned. The macOS app is ad hoc signed and has no Apple notarization. Keep system protections enabled if either app is blocked.
 
 <details>
-<summary>See the pointers on light and dark backgrounds</summary>
+<summary>View all pointer shapes on light and dark backgrounds</summary>
 
-Arrows and hands catch a thin band of color on a pearly surface. Fine pointers have a solid white stroke with a soft glow around it.
+Arrows and hands have a pearl finish. Fine shapes use solid white strokes with a soft glow.
 
-**Windows**
+**Windows · 17 roles**
 
-![Windows cursor scheme with 17 roles](docs/pointers.png)
+![Windows pointer scheme](Windows/Theme/pointers.png)
 
-**macOS**
+**macOS · 25 roles**
 
-![Mac cursor theme](docs/mac-pointers.png)
+![macOS pointer theme](macOS/Theme/pointers.png)
 
-**Selection, resizing and drag actions**
+**Selection, resizing and dragging · 11 roles**
 
-![Row and column dividers, cell selection, vertical text, zoom, grab, grabbing, copy, alias and context menu](docs/browser.png)
+![Dividers, cell selection, vertical text, zoom, hands and action arrows](browser/pointers.png)
+
+[Cursor files for compatible apps](Windows/Theme/Extras/) · [Web app setup](browser/)
 
 </details>
 
-## Windows
+The previews use simulated input. Appearance varies by display and application.
 
-1. Extract **Full** to a permanent folder. Open **Glide.exe** and choose **Apply to Windows**.
-2. Use the tray icon to adjust the finish, trail length and glow. Live refraction is optional and starts off.
-3. Choose **Exit and restore** to return to your previous pointers.
+[MIT License](LICENSE) · Design and implementation assistance by **ChatGPT 6.3 Astra**.
 
-Full is unsigned. If Windows blocks it, keep security protections on. Classic works on devices that allow custom cursor files.
-
-### Classic
-
-Extract **Classic**, right-click **Install.inf** and choose **Install**. Open `main.cpl`, select **Pointers → Glide Pearl** and click **Apply**. For manual setup, use **Browse** and the [role map](windows/README.txt).
-
-Both Windows ZIPs include [11 additional cursor files](windows/Extras/) for applications that support custom assignments.
-
-[Windows controls, setup and removal](windows/README.txt)
-
-## macOS
-
-![The Mac trail follows a curve and fades after a click](docs/mac-motion.gif)
-
-1. Move **Glide Pearl Motion.app** to Applications and open it. Use the menu bar icon to adjust or pause the effects.
-2. Import **Glide-Pearl.cape** into a compatible theme manager such as [Trace](https://github.com/User1334/Trace). In **Themes**, apply **Glide Pearl**.
-
-Motion and the theme work independently. The Mac preview is ad hoc signed and has no Apple notarization. If macOS blocks it, keep security protections on.
-
-[Mac setup, removal and source](macOS/) · [Build from source](macOS/#build-from-source)
-
-The animations use simulated input. Appearance varies by display and app.
-
-Design and implementation assistance by **ChatGPT 6.3 Astra**.
-
-[MIT License](LICENSE) · Glide contributors
+[win]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Glide-Pearl-6.0.4-Full-x64.zip
+[classic]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Glide-Pearl-6.0.4-Classic.zip
+[mac]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Glide-Pearl-Mac-1.0.0.zip
+[cape]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Glide-Pearl.cape
+[preview]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Preview.html

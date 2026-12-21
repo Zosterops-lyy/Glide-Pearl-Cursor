@@ -1,5 +1,6 @@
 """Assemble Glide Pearl distributions with Python 3.9+ (standard library)."""
 import argparse
+from copy import copy
 import base64
 import hashlib
 import json
@@ -9,15 +10,15 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-WIN = ROOT / 'windows'
+WIN = ROOT / 'Windows'
 MAC = ROOT / 'macOS'
 BROWSER = ROOT / 'browser'
 FULL = 'Glide-Pearl-6.0.4-Full-x64.zip'
 CLASSIC = 'Glide-Pearl-6.0.4-Classic.zip'
 MOTION = 'Glide-Pearl-Mac-1.0.0.zip'
 CAPE = 'Glide-Pearl.cape'
-WIN_DIR = 'Glide Pearl/'
-MAC_DIR = 'Glide Pearl for Mac/'
+WIN_DIR = 'Glide Pearl for Windows/'
+MAC_DIR = 'Glide Pearl for macOS/'
 
 
 def browser_files():
@@ -44,12 +45,12 @@ def preview():
         label = {'col-resize': 'Column divider', 'row-resize': 'Row divider'}.get(
             name, name.replace('-', ' ').capitalize())
         roles[name] = dict(label=label, hotspot=list(map(int, spot.groups())), sources=images)
-    if not roles or set(roles) != {p.stem for p in (WIN / 'Extras').glob('*.cur')}:
+    if not roles or set(roles) != {p.stem for p in (WIN / 'Theme' / 'Extras').glob('*.cur')}:
         raise ValueError('CSS roles and extra Windows cursors disagree')
-    html = (ROOT / 'tools/preview.html.in').read_text()
+    html = (WIN / 'Motion/preview.html.in').read_text()
     html = html.replace('{{roles}}', json.dumps(list(roles.values())))
     for name in ('trail', 'fine', 'pointers'):
-        image = (ROOT / 'docs' / f'{name}.png').read_bytes()
+        image = (WIN / ('Theme' if name == 'pointers' else 'Motion') / f'{name}.png').read_bytes()
         html = html.replace('{{' + name + '}}', 'data:image/png;base64,' + base64.b64encode(image).decode())
     return html.encode()
 
@@ -70,14 +71,14 @@ def assemble(inputs, out):
         raise ValueError('Use a separate output directory')
     browser = browser_files()
     common = {**browser, 'LICENSE.txt': (ROOT / 'LICENSE').read_bytes(),
-              'README.txt': (WIN / 'README.txt').read_bytes()}
-    common.update({f'Extras/{p.name}': p.read_bytes() for p in (WIN / 'Extras').glob('*.cur')})
-    common['Extras/README.txt'] = (WIN / 'Extras/README.txt').read_bytes()
-    scheme = {p.name: p.read_bytes() for p in WIN.iterdir() if p.suffix in ('.cur', '.ani', '.inf')}
+              'README.md': (WIN / 'README.md').read_bytes()}
+    common.update({f'Extras/{p.name}': p.read_bytes() for p in (WIN / 'Theme' / 'Extras').glob('*.cur')})
+    common['Extras/README.txt'] = (WIN / 'Theme/Extras/README.txt').read_bytes()
+    scheme = {p.name: p.read_bytes() for p in (WIN / 'Theme').iterdir() if p.suffix in ('.cur', '.ani', '.inf')}
     if len(scheme) != 19:
         raise ValueError('Expected 17 Windows cursors and two INF files')
     with ZipFile(inputs / FULL) as source:
-        exe = source.read(WIN_DIR + 'Glide.exe')
+        exe = source.read(next(n for n in (WIN_DIR+'Glide.exe', 'Glide Pearl/Glide.exe') if n in source.namelist()))
     page = preview()
     (out / 'Preview.html').write_bytes(page)
     with ZipFile(out / FULL, 'w') as z:
@@ -86,15 +87,19 @@ def assemble(inputs, out):
         write_files(z, WIN_DIR, {**common, **scheme})
 
     app = MAC_DIR + 'Glide Pearl Motion.app/'
-    shutil.copyfile(MAC / CAPE, out / CAPE)
+    shutil.copyfile(MAC / 'Theme' / CAPE, out / CAPE)
     with ZipFile(inputs / MOTION) as source, ZipFile(out / MOTION, 'w') as z:
-        if source.read(app + 'Contents/Resources/' + CAPE) != (MAC / CAPE).read_bytes():
+        old = next(prefix for prefix in (app, 'Glide Pearl for Mac/Glide Pearl Motion.app/')
+                   if prefix + 'Contents/MacOS/GlidePearlMotion' in source.namelist())
+        if source.read(old + 'Contents/Resources/' + CAPE) != (MAC / 'Theme' / CAPE).read_bytes():
             raise ValueError('Bundled Mac theme differs from the source tree')
         for entry in source.infolist():
-            if entry.filename.startswith(app) and '..' not in entry.filename.split('/'):
-                z.writestr(entry, source.read(entry))
-        write_files(z, MAC_DIR, {**browser, 'LICENSE': (ROOT / 'LICENSE').read_bytes(),
-                                 CAPE: (MAC / CAPE).read_bytes(), 'README.md': (MAC / 'README.md').read_bytes()})
+            if entry.filename.startswith(old) and '..' not in entry.filename.split('/'):
+                target = copy(entry)
+                target.filename = app + entry.filename[len(old):]
+                z.writestr(target, source.read(entry))
+        write_files(z, MAC_DIR, {**browser, 'LICENSE.txt': (ROOT / 'LICENSE').read_bytes(),
+                                 CAPE: (MAC / 'Theme' / CAPE).read_bytes(), 'README.md': (MAC / 'README.md').read_bytes()})
 
     for name, folder in [(FULL, WIN_DIR), (CLASSIC, WIN_DIR), (MOTION, MAC_DIR)]:
         with ZipFile(out / name) as z:

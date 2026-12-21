@@ -2,7 +2,7 @@
 
 The same pearl finish and soft white strokes carry over to web apps. A spreadsheet can use the cell and divider shapes, a map can switch from an open hand to a closed one, and a document viewer can use both zoom pointers.
 
-![Eleven pointer shapes on light and dark backgrounds](../docs/browser.png)
+![Eleven pointer shapes on light and dark backgrounds](pointers.png)
 
 ## Install
 
