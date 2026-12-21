@@ -1,25 +1,24 @@
-GLIDE PEARL   /   CHROME
-
-This optional cursor theme runs only on https://chatgpt.com/.
-It works on Windows and macOS independently of the desktop app.
+GLIDE PEARL   /   WEB APPLICATIONS
 
 1. Keep this Browser folder in a permanent location.
-2. Open chrome://extensions in Chrome. Turn on Developer mode.
-3. Choose Load unpacked and select the folder containing manifest.json.
-4. Reload ChatGPT. Hover over its sidebar divider and drag it.
-5. To remove, select Remove on the extension card and reload ChatGPT.
+2. In a compatible Chromium browser, open the extensions page, for
+   example chrome://extensions or edge://extensions. Turn on Developer
+   mode, choose Load unpacked and select this folder. Respect any
+   restrictions on local extensions.
+3. Open a web page and click the Glide Pearl extension icon. Choose
+   Enable on this site and confirm access. Enable on all websites is
+   optional and grants broader access to HTTP and HTTPS pages.
+4. Refresh the page. The shape follows the page's cursor style, such
+   as a divider, a cell selector, a hand or a magnifier.
 
-To update, replace the files in your existing Browser folder,
-then reload the extension and refresh the page.
+To change access, reopen the controls and refresh affected pages.
+To update, replace the files in place, reload the extension and refresh
+open pages. To uninstall, remove the extension before deleting its folder.
 
-Install only one copy. If local extensions are restricted, keep the
-policy in place. The main desktop theme works independently.
+The browser remembers site permissions. The controls use the current
+tab URL to identify the site. On permitted pages the theme reads cursor
+styles and temporarily marks the hovered element. It does not collect
+page text, record input or transmit data. Protected browser surfaces
+and custom image cursors keep their own appearance.
 
-When installed, Chrome gives this extension access to the matching site.
-It reads cursor styles and marks the hovered element temporarily.
-It does not inspect chat text, log activity or send data anywhere.
-Custom image cursors, the browser toolbar and native scrolling indicators
-remain unchanged.
-
-Independent community theme. No affiliation with OpenAI or Google.
 Design and implementation assistance by ChatGPT 6.3 Astra.

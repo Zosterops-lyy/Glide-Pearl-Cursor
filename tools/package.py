@@ -21,11 +21,11 @@ MAC_DIR = 'Glide Pearl for Mac/'
 
 
 def browser_files():
-    """Derive the runtime file list from the extension manifest."""
+    """Keep the same runtime and controls in all three distributions."""
     manifest = json.loads((BROWSER / 'manifest.json').read_text())
-    files = {'manifest.json', 'INSTALL.txt', *manifest['icons'].values()}
-    for script in manifest['content_scripts']:
-        files.update(script['css'], script['js'])
+    files = {'manifest.json', 'INSTALL.txt', *manifest['icons'].values(),
+             manifest['background']['service_worker'], manifest['action']['default_popup'],
+             'controls.js', 'pearl.css', 'pearl.js'}
     return {f'Browser/{name}': (BROWSER / name).read_bytes() for name in sorted(files)}
 
 

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Glide Pearl</title>
+<style>
+  :root { color-scheme:light dark; font:14px/1.4 system-ui,sans-serif }
+  body { width:270px; margin:18px }
+  header { display:flex; align-items:center; gap:8px; font-size:18px; font-weight:600 }
+  p { overflow-wrap:anywhere; margin:10px 0; opacity:.8 }
+  button { width:100%; padding:9px; font:inherit; border:1px solid #9296ac60; border-radius:10px;
+    background:transparent; margin:4px 0; cursor:pointer }
+  button:hover { background:#9d94d420 }
+  button:disabled { opacity:.5; cursor:default }
+  #site { background:linear-gradient(100deg,#fbe4fa,#ddf6ff); color:#24243a }
+  #status { font-size:12px; margin-bottom:0 }
+</style>
+<header><img src="pearl.png" width="32" height="32" alt="">Glide Pearl</header>
+<p id="host"></p>
+<button id="site" disabled>Enable on this site</button>
+<button id="all" disabled>Enable on all websites</button>
+<p role="status" id="status">Refresh the page after changing access.</p>
+<script src="controls.js"></script>
+</html>

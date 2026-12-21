@@ -1,13 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Glide Pearl for ChatGPT",
-  "version": "1.0.1",
-  "description": "Pearl-white dividers, zoom, grab and other web pointers for chatgpt.com. Independent community theme.",
+  "name": "Glide Pearl",
+  "version": "1.1.0",
+  "description": "Pearl-white pointers for resizing, selecting, dragging and zooming on sites you choose.",
   "icons": { "128": "pearl.png" },
-  "content_scripts": [{
-    "matches": ["https://chatgpt.com/*"],
-    "css": ["pearl.css"],
-    "js": ["pearl.js"],
-    "run_at": "document_start"
-  }]
+  "permissions": ["activeTab", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "sites.js" },
+  "action": { "default_title": "Glide Pearl", "default_popup": "controls.html" }
 }

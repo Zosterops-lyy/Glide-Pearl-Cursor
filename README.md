@@ -11,7 +11,7 @@ A pearl-white cursor theme for Windows and macOS. A single ribbon of light follo
 | Windows 10 (2004+) and 11 | [Full 6.0.4 · x64 ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-6.0.4-Classic.zip) |
 | macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · Preview ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl.cape) |
 
-Choose the theme alone for pearl pointers and animated loading highlights. Choose Full or Motion for a trail and click feedback.
+Both themes include animated loading highlights. Full and Motion add a trail and click feedback. Each ZIP includes [optional setup for web apps](browser/#install).
 
 [Download the interactive preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Preview.html) · [Windows setup](#windows) · [Mac setup](#macos) · [Checksums](SHA256SUMS.txt)
 
@@ -28,9 +28,9 @@ Arrows and hands catch a thin band of color on a pearly surface. Fine pointers h
 
 ![Mac cursor theme](docs/mac-pointers.png)
 
-**Web cursors**
+**Selection, resizing and drag actions**
 
-![Dividers, text, cell, zoom, hand and action pointers](docs/browser.png)
+![Row and column dividers, cell selection, vertical text, zoom, grab, grabbing, copy, alias and context menu](docs/browser.png)
 
 </details>
 
@@ -46,7 +46,7 @@ Full is unsigned. If Windows blocks it, keep security protections on. Classic wo
 
 Extract **Classic**, right-click **Install.inf** and choose **Install**. Open `main.cpl`, select **Pointers → Glide Pearl** and click **Apply**. For manual setup, use **Browse** and the [role map](windows/README.txt).
 
-Both ZIPs include **Extras** for apps that let you assign custom cursors. For the ChatGPT sidebar, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked → Browser** and refresh ChatGPT. Keep that folder in place.
+Both Windows ZIPs include [11 additional cursor files](windows/Extras/) for applications that support custom assignments.
 
 [Windows controls, setup and removal](windows/README.txt)
 
@@ -56,7 +56,6 @@ Both ZIPs include **Extras** for apps that let you assign custom cursors. For th
 
 1. Move **Glide Pearl Motion.app** to Applications and open it. Use the menu bar icon to adjust or pause the effects.
 2. Import **Glide-Pearl.cape** into a compatible theme manager such as [Trace](https://github.com/User1334/Trace). In **Themes**, apply **Glide Pearl**.
-3. For matching pointers on ChatGPT, [load the included Browser folder in Chrome](browser/#install) and refresh the page.
 
 Motion and the theme work independently. The Mac preview is ad hoc signed and has no Apple notarization. If macOS blocks it, keep security protections on.
 

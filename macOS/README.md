@@ -19,7 +19,7 @@ The app has an ad hoc signature and has not been signed with an Apple Developer 
 1. Use a compatible cursor manager such as [Trace](https://github.com/User1334/Trace/releases/latest) or [Mousecape](https://github.com/alexzielenski/Mousecape/releases). These are third-party projects. Check compatibility with your macOS version before installing.
 2. Import **Glide-Pearl.cape** from the ZIP. In Trace, open **Themes**, select **Glide Pearl** and apply it. If you removed the ZIP, choose **Reveal Cursor Theme…** from the Motion menu to locate the bundled copy.
 3. Try hovering over text, a link and a window edge. The theme maps 25 cursor roles at 1× and 2× resolution. Two loading roles use 24-frame animations. The ordinary arrow has a fixed highlight. The app does not sample the background for live refraction.
-4. For the ChatGPT sidebar, follow **Browser/INSTALL.txt** in the ZIP. Load the folder in Chrome once and keep it in place.
+4. For web apps, follow **Browser/INSTALL.txt** in the ZIP to enable matching pointer shapes on sites you choose.
 
 Trace is in alpha. Theme support and animation timing vary by macOS version and app. You may need to reapply the theme after login. Apps that draw their own cursor can override the theme. Protected surfaces and some full-screen spaces can hide the trail.
 
@@ -27,7 +27,7 @@ Trace is in alpha. Theme support and animation timing vary by macOS version and 
 
 Motion reads the current pointer position and button state to draw a small, click-through overlay. The short movement history stays in memory. Motion does not capture screen content, record keystrokes or connect to a server. Its settings are stored locally. Review your theme manager separately.
 
-To stop the overlay, choose **Quit Glide Pearl Motion**. Restore the default cursor in your theme manager, then remove the theme and move the app to the Trash. If you loaded Browser, remove it from `chrome://extensions` before deleting the folder.
+To stop the overlay, choose **Quit Glide Pearl Motion**. Restore the default cursor in your theme manager, then remove the theme and move the app to the Trash. If you loaded Browser, remove the extension in your browser before deleting the folder.
 
 ## Build from source
 

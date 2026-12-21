@@ -3,10 +3,9 @@ GLIDE PEARL FOR WINDOWS
 Windows and macOS downloads
 https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads
 
-Both ZIPs include extra cursors for apps that accept custom assignments.
-For the ChatGPT sidebar, keep the Browser folder and load it once in
-Chrome as described in Browser/INSTALL.txt. Keep that folder in place
-until you remove the extension from chrome://extensions.
+Both ZIPs include 11 additional shapes for selecting cells, resizing
+rows and columns, zooming and dragging. See Extras/README.txt for custom
+cursor assignments and Browser/INSTALL.txt for web applications.
 
 FULL 6.0.4   /   WINDOWS 10 VERSION 2004 OR LATER AND WINDOWS 11, X64
 

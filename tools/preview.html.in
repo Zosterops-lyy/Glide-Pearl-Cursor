@@ -450,7 +450,7 @@ function prepare(n,z){
  }
  return prepared={k,n,index,plate,light,img,gc,fields,count};
 }
-// Each extra role uses the same 1x/2x pixels and hot spot as Chrome.
+// Each extra role uses the same 1x/2x pixels and hot spot as the web theme.
 const images = new Map();
 for(const {label,hotspot,sources} of {{roles}}){
  const id=spots.push(hotspot)-1;
@@ -729,7 +729,7 @@ if(typeof IntersectionObserver!=='undefined'){
 
 })();
 </script>
-<footer><p>Choose a pointer, then move and click inside the preview. Try Column divider for the ChatGPT sidebar or Loading for an animated highlight.</p><p>Finish and refraction apply to desktop pointers. Refraction samples only this canvas. To use the matching cursors on ChatGPT, follow Browser/INSTALL.txt in your ZIP.</p></footer><section style="margin:32px auto 8px;max-width:800px">
+<footer><p>Choose a pointer, then move and click inside the preview. Select Loading to watch the highlight move around the pointer.</p><p>Finish and refraction apply to desktop pointers. Refraction samples only this canvas.</p></footer><section style="margin:32px auto 8px;max-width:800px">
 <h2 style="font-size:18px;font-weight:550">One continuous trail</h2>
 <p>At 32, 64 and 96 px, pink and cyan highlights follow the curve of the white trail.</p>
 <img style="display:block;width:100%;border-radius:14px;margin:14px 0" alt="Curved trails on light and dark backgrounds" width="800" src="{{trail}}">
