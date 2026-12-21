@@ -3,15 +3,28 @@ GLIDE PEARL FOR WINDOWS
 Windows and macOS downloads
 https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#downloads
 
-FULL 6.0.3   /   WINDOWS 10 VERSION 2004 OR LATER AND WINDOWS 11, X64
+
+WEB POINTERS   /   OPTIONAL
+
+Chrome supplies separate row and column dividers. To use the matching
+pointers on ChatGPT, keep the Browser folder, open chrome://extensions,
+enable Developer mode, choose Load unpacked and select Browser. Reload
+ChatGPT. See Browser/INSTALL.txt. Install just one copy per profile.
+
+The Extras folder contains 11 optional five-size .cur files for software
+that supports custom roles. They are not part of the Windows scheme.
+Use Browser for the ChatGPT sidebar, not an INF file.
+
+FULL 6.0.4   /   WINDOWS 10 VERSION 2004 OR LATER AND WINDOWS 11, X64
 
 1. Exit any running copy. Extract the Full ZIP to a permanent folder.
 2. Run Glide.exe and choose Apply to Windows. No INF installer is needed.
 3. Open settings from the tray icon. Close settings to leave effects on.
    Right-click the tray icon for quick controls.
 
-Full temporarily replaces 13 system pointer roles. Apps with custom
-cursors and protected windows may look different. The app is unsigned.
+Full applies 13 standard roles. It also requests Help, Handwriting,
+Location and Person where supported. Classic includes all four as files.
+Apps with custom cursors and protected windows may look different. The app is unsigned.
 If Windows blocks it, keep security protections on. Classic uses native
 cursor files and works where device policy allows custom pointers.
 
@@ -33,7 +46,7 @@ To remove Full, choose Exit and restore from the tray, remove any startup
 shortcut you created and delete the extracted folder. If needed, run
 main.cpl and reapply your saved scheme on the Pointers tab.
 
-CLASSIC 6.0.2   /   WINDOWS CURSOR THEME
+CLASSIC 6.0.4   /   WINDOWS CURSOR THEME
 
 A pearl-white cursor set with pink and cyan loading highlights.
 Includes 15 static cursors and two animated cursors at 32, 40, 48, 64

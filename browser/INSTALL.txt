@@ -1,0 +1,22 @@
+GLIDE PEARL   /   CHATGPT IN CHROME   /   1.0.0
+
+This optional cursor theme runs only on https://chatgpt.com/.
+It works on Windows and macOS independently of the desktop app.
+
+1. Keep this Browser folder in a permanent location.
+2. Open chrome://extensions in Chrome. Turn on Developer mode.
+3. Choose Load unpacked and select the folder containing manifest.json.
+4. Reload ChatGPT. Hover over its sidebar divider and drag it.
+5. To remove, select Remove on the extension card and reload ChatGPT.
+
+Install only one copy. If local extensions are restricted, keep the
+policy in place. The main desktop theme works independently.
+
+When installed, Chrome gives this extension access to the matching site.
+It reads cursor styles and marks the hovered element temporarily.
+It does not inspect chat text, log activity or send data anywhere.
+Custom image cursors, the browser toolbar and native scrolling indicators
+remain unchanged.
+
+Independent community theme. No affiliation with OpenAI or Google.
+Design and implementation assistance by ChatGPT 6.3 Astra.

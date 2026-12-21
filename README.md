@@ -6,12 +6,22 @@ A pearl-white cursor theme for **Windows and macOS**. A single ribbon of pink an
 
 | Platform | With trail and click effects | Theme only |
 | --- | --- | --- |
-| Windows 10 (2004+) or 11 · x64 | [Full 6.0.3 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.3/Glide-Pearl-6.0.3-Full-x64.zip) | [Classic 6.0.2 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.2/Glide-Pearl-6.0.2-Windows.zip) |
+| Windows 10 (2004+) or 11 · x64 | [Full 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Glide-Pearl-6.0.4-Classic.zip) |
 | macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl.cape) |
 
 Choose **With trail and click effects** for motion that follows your mouse. **Theme only** keeps the pearl pointers and loading animations. The Mac edition is a preview and uses a separate cursor manager for the theme.
 
-[Windows setup](#windows) · [Mac setup](#macos) · [All releases](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases) · [SHA-256 checksums](SHA256SUMS.txt)
+[ChatGPT sidebar](#chatgpt-in-chrome) · [Windows setup](#windows) · [Mac setup](#macos) · [All releases](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases) · [SHA-256 checksums](SHA256SUMS.txt)
+
+## ChatGPT in Chrome
+
+[Get the optional web pointers for Windows and macOS](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Glide-Pearl-ChatGPT-1.0.0.zip) · [Setup and privacy](browser/)
+
+![Eleven web pointers on dark and light backgrounds](docs/browser.png)
+
+Chrome has dedicated column and row cursors. For the ChatGPT sidebar, extract the ZIP, open `chrome://extensions`, enable **Developer mode** and choose **Load unpacked → Browser**. Reload ChatGPT. Keep the folder in place. Both Windows packages include the same folder, so you only need one copy.
+
+The extension matches `https://chatgpt.com/*` and reads cursor styles. It leaves chat content and input alone. The **Extras** folder provides 11 five-size cursor files for software with custom assignments. These files do not add new Windows scheme slots.
 
 ## Windows
 
@@ -21,9 +31,11 @@ Choose **With trail and click effects** for motion that follows your mouse. **Th
 2. Use the tray icon to change the finish, trail length or glow. Optional live refraction is exclusive to this edition and starts off.
 3. Choose **Exit and restore** in the tray to bring back your original pointers.
 
+Full applies 13 standard cursors and tries Help, Handwriting, Location and Person where supported. Classic supplies all 17 as files.
+
 Full is unsigned. If Windows blocks it, keep protections enabled. You can try [Classic](#classic) if your device permits custom pointers.
 
-[Setup, shortcuts and removal](windows/README.txt) · [Interactive Windows preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.3/Preview.html) · [Full release notes](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/tag/v6.0.3)
+[Setup, shortcuts and removal](windows/README.txt) · [Interactive Windows preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/v6.0.4/Preview.html) · [Full release notes](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/tag/v6.0.4)
 
 ### Classic
 
@@ -57,6 +69,8 @@ The preview has an ad hoc signature and lacks Apple Developer ID signing and not
 </details>
 
 ## About the previews
+
+[Chromium checks](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/actions/runs/50837936267) cover the 11 web cursors, five unchanged roles, dragging and origin isolation on a simulated page at 1× and 2×. Live ChatGPT and Windows desktop testing is still pending.
 
 Each animation uses its platform’s renderer with simulated input. The interactive HTML preview simulates Windows Full in a browser. Actual appearance can vary with your display and apps.
 

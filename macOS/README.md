@@ -6,6 +6,8 @@
 
 The ZIP includes a menu bar app for motion and a separate theme for the pointers. You can use either part on its own.
 
+For the ChatGPT sidebar in Chrome, use the [optional browser theme](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/browser). It works separately from the cape and menu bar app.
+
 ## Turn on the trail
 
 1. Unzip **Glide-Pearl-Mac-1.0.0.zip**. Drag **Glide Pearl Motion.app** to **Applications** and open it.
