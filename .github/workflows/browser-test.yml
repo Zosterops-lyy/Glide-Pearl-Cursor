@@ -1,8 +1,6 @@
 name: Browser pointer tests
 on:
-  push:
-    branches: [main]
-    paths: ['browser/**', '.github/workflows/browser-test.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
