@@ -1,80 +1,68 @@
 # Glide Pearl
 
-A pearl-white cursor theme for **Windows and macOS**. A single ribbon of pink and cyan light follows each turn and fades when you stop. Left and right clicks produce different soft glows.
+A pearl-white cursor theme for Windows and macOS. A single ribbon of light follows the curve of your movement and fades as you stop. Left and right clicks glow pink and cyan.
+
+![A single curved trail, soft click glows and a moving highlight on the loading pointer](docs/motion.gif)
 
 ## Downloads
 
-| Platform | With trail and click effects | Theme only |
+| Platform | Trail and click effects | Theme only |
 | --- | --- | --- |
-| Windows 10 (2004+) or 11 · x64 | [Full 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Glide-Pearl-6.0.4-Classic.zip) |
-| macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/mac-v1.0.0/Glide-Pearl.cape) |
+| Windows 10 (2004+) and 11 | [Full 6.0.4 · x64 ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-6.0.4-Full-x64.zip) | [Classic 6.0.4 · ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-6.0.4-Classic.zip) |
+| macOS 12+ · Intel and Apple silicon | [Motion + Theme 1.0.0 · Preview ZIP](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl-Mac-1.0.0.zip) | [Glide Pearl · .cape](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Glide-Pearl.cape) |
 
-Choose **With trail and click effects** for motion that follows your mouse. **Theme only** keeps the pearl pointers and loading animations. The Mac edition is a preview and uses a separate cursor manager for the theme.
+Choose the theme alone for pearl pointers and animated loading highlights. Choose Full or Motion for a trail and click feedback.
 
-[ChatGPT sidebar](#chatgpt-in-chrome) · [Windows setup](#windows) · [Mac setup](#macos) · [All releases](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases) · [SHA-256 checksums](SHA256SUMS.txt)
+[Download the interactive preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4/Preview.html) · [Windows setup](#windows) · [Mac setup](#macos) · [Checksums](SHA256SUMS.txt)
 
-## ChatGPT in Chrome
+<details>
+<summary>See the pointers on light and dark backgrounds</summary>
 
-[Web pointers 1.0.1 for Windows and macOS](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Glide-Pearl-ChatGPT-1.0.1.zip) · [Setup and privacy](browser/)
+Arrows and hands catch a thin band of color on a pearly surface. Fine pointers have a solid white stroke with a soft glow around it.
 
-![Eleven web pointers on dark and light backgrounds](docs/browser.png)
+**Windows**
 
-The hands and three action arrows share the main pointer’s pearl finish. The six fine symbols keep their solid white strokes and soft glow. [Update from 1.0.0](browser/#update-from-100) by replacing the browser files.
+![Windows cursor scheme with 17 roles](docs/pointers.png)
 
-Chrome has dedicated column and row cursors. For the ChatGPT sidebar, extract the ZIP, open `chrome://extensions`, enable **Developer mode** and choose **Load unpacked → Browser**. Reload ChatGPT. Keep the folder in place. Both Windows packages include the same folder, so you only need one copy.
+**macOS**
 
-The extension matches `https://chatgpt.com/*` and reads cursor styles. It leaves chat content and input alone. The **Extras** folder provides 11 five-size cursor files for software with custom assignments. These files do not add new Windows scheme slots.
+![Mac cursor theme](docs/mac-pointers.png)
+
+**Web cursors**
+
+![Dividers, text, cell, zoom, hand and action pointers](docs/browser.png)
+
+</details>
 
 ## Windows
 
-![Windows renderer showing the trail, click glows, loading highlight and fine pointers](docs/motion.gif)
+1. Extract **Full** to a permanent folder. Open **Glide.exe** and choose **Apply to Windows**.
+2. Use the tray icon to adjust the finish, trail length and glow. Live refraction is optional and starts off.
+3. Choose **Exit and restore** to return to your previous pointers.
 
-1. Extract **Full** to a permanent folder. Open **Glide.exe** and select **Apply to Windows**.
-2. Use the tray icon to change the finish, trail length or glow. Optional live refraction is exclusive to this edition and starts off.
-3. Choose **Exit and restore** in the tray to bring back your original pointers.
-
-Full applies 13 standard cursors and tries Help, Handwriting, Location and Person where supported. Classic supplies all 17 as files.
-
-Full is unsigned. If Windows blocks it, keep protections enabled. You can try [Classic](#classic) if your device permits custom pointers.
-
-[Setup, shortcuts and removal](windows/README.txt) · [Interactive Windows preview](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/web-v1.0.1/Preview.html) · [Full release notes](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/tag/v6.0.4)
+Full is unsigned. If Windows blocks it, keep security protections on. Classic works on devices that allow custom cursor files.
 
 ### Classic
 
-Extract **Classic**, open Mouse Properties with `main.cpl` and choose **Pointers → Browse**. Assign the files using the [role map](windows/README.txt), save your scheme and keep the folder in place. Windows loads the 15 static pointers and two animated pointers directly.
+Extract **Classic**, right-click **Install.inf** and choose **Install**. Open `main.cpl`, select **Pointers → Glide Pearl** and click **Apply**. For manual setup, use **Browse** and the [role map](windows/README.txt).
 
-<details>
-<summary>View all 17 Classic pointers</summary>
+Both ZIPs include **Extras** for apps that let you assign custom cursors. For the ChatGPT sidebar, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked → Browser** and refresh ChatGPT. Keep that folder in place.
 
-![Windows Classic pointers on dark and light backgrounds](docs/pointers.png)
-
-</details>
+[Windows controls, setup and removal](windows/README.txt)
 
 ## macOS
 
-![Mac renderer showing one tapered trail and two click glows](docs/mac-motion.gif)
+![The Mac trail follows a curve and fades after a click](docs/mac-motion.gif)
 
-1. For **motion**, unzip the Mac download, move **Glide Pearl Motion.app** to Applications and open it. Use the menu bar icon to adjust the trail or pause the effects.
-2. For **pearl pointers**, import the included **Glide-Pearl.cape** in a compatible cursor manager such as [Trace](https://github.com/User1334/Trace). In **Themes**, select **Glide Pearl** and apply it.
+1. Move **Glide Pearl Motion.app** to Applications and open it. Use the menu bar icon to adjust or pause the effects.
+2. Import **Glide-Pearl.cape** into a compatible theme manager such as [Trace](https://github.com/User1334/Trace). In **Themes**, apply **Glide Pearl**.
+3. For matching pointers on ChatGPT, [load the included Browser folder in Chrome](browser/#install) and refresh the page.
 
-The two parts work independently. The arrow has a fixed highlight. Two loading pointers have animated highlights. Support varies by app and macOS version.
+Motion and the theme work independently. The Mac preview is ad hoc signed and has no Apple notarization. If macOS blocks it, keep security protections on.
 
-The preview has an ad hoc signature and lacks Apple Developer ID signing and notarization. macOS may block it. Keep security protections enabled.
+[Mac setup, removal and source](macOS/) · [Build from source](macOS/#build-from-source)
 
-[Mac setup, removal and source](macOS/) · [Local build](macOS/#build-from-source) · [Mac release notes](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/tag/mac-v1.0.0)
-
-<details>
-<summary>View the Mac pointers</summary>
-
-![Mac pointers on dark and light backgrounds](docs/mac-pointers.png)
-
-</details>
-
-## About the previews
-
-[Chromium checks](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/actions/runs/50837936267) cover the 11 web cursors, five unchanged roles, dragging and origin isolation on a simulated page at 1× and 2×. Live ChatGPT and Windows desktop testing is still pending.
-
-Each animation uses its platform’s renderer with simulated input. The interactive HTML preview simulates Windows Full in a browser. Actual appearance can vary with your display and apps.
+The animations use simulated input. Appearance varies by display and app.
 
 Design and implementation assistance by **ChatGPT 6.3 Astra**.
 
