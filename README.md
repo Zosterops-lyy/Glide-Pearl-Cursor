@@ -6,19 +6,19 @@ Pearl-white cursors for Windows and macOS. A single ribbon of light follows each
 
 | Windows | macOS |
 | :---: | :---: |
-| [![Windows motion preview](Windows/Motion/motion.gif)](Windows/) | [![macOS motion preview](macOS/Motion/motion.gif)](macOS/) |
+| [<img src="Windows/Motion/motion.gif" width="420" alt="Windows motion preview">](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows) | [<img src="macOS/Motion/motion.gif" width="420" alt="macOS motion preview">](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/macOS) |
 | Windows 10 (2004+) or 11 · x64 | macOS 12+ · Intel or Apple silicon |
 | **[Full · ZIP][win]** | **[Motion + Theme · ZIP][mac]** |
 | [Theme only · Classic ZIP][classic] | [Theme only · Cape][cape] |
-| [Setup and controls](Windows/) · 6.0.4 | [Setup and controls](macOS/) · 1.0.0 preview |
+| [Setup and controls](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows) · 6.0.4 | [Setup and controls](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/macOS) · 1.0.0 preview |
 
 Both themes include animated loading pointers. Choose **Full** or **Motion + Theme** for trails and click effects. On macOS, apply the theme in a compatible cursor manager.
 
-[Interactive preview][preview] · [Web app setup](browser/#install) · [Checksums](SHA256SUMS.txt)
+[Interactive preview][preview] · [Web app setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/browser/#install) · [Checksums](SHA256SUMS.txt)
 
 ## Setup
 
-| | [Windows](Windows/) | [macOS](macOS/) |
+| | [Windows](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows) | [macOS](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/macOS) |
 | --- | --- | --- |
 | **Motion** | Open **Glide.exe** and choose **Apply to Windows**. | Move **Glide Pearl Motion.app** to Applications and open it. |
 | **Theme** | Full applies the theme. For Classic, install **Install.inf** and select **Glide Pearl** in Mouse Properties. | Import **Glide-Pearl.cape** in your cursor manager and apply **Glide Pearl**. |
@@ -43,7 +43,7 @@ Arrows and hands have a pearl finish. Fine shapes use solid white strokes with a
 
 ![Dividers, cell selection, vertical text, zoom, hands and action arrows](browser/pointers.png)
 
-[Cursor files for compatible apps](Windows/Theme/Extras/) · [Web app setup](browser/)
+[Cursor files for compatible apps](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows/Theme/Extras) · [Web app setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/browser)
 
 </details>
 
