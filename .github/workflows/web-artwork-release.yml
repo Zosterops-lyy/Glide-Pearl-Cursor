@@ -1,0 +1,27 @@
+name: Publish web artwork 1.0.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/web-artwork-release.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'Zosterops-lyy/Glide-Pearl-Cursor' && github.event.head_commit.message == 'Publish pearl hand and arrow artwork for web cursors 1.0.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Publish existing archives and preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd .release
+          unzip -p Glide-Pearl-6.0.4-Full-x64.zip "Glide Pearl/Preview.html" > Preview.html
+          sha256sum -c SHA256SUMS.txt
+          gh release create web-v1.0.1 *.zip Preview.html SHA256SUMS.txt --target "$GITHUB_SHA" --title 'Glide Pearl · Web cursors 1.0.1 and refreshed Windows bundles' --notes-file notes.md --latest
