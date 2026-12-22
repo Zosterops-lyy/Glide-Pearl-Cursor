@@ -18,6 +18,8 @@ Full applies 13 standard pointers and requests Help, Handwriting, Location and P
 2. Right-click **Install.inf** and choose **Install**. On Windows 11, choose **Show more options** first if needed.
 3. Open `main.cpl` and choose **Pointers**. Save your current scheme, select **Glide Pearl** and click **Apply**.
 
+Classic keeps the pearl highlights and a fixed pastel glow around fine strokes. Trails, click glows and refraction require Full. To update Classic, switch to a different scheme, reinstall the new files and reselect Glide Pearl.
+
 Classic includes 15 static and two animated pointers at 32, 40, 48, 64 and 96 px. The installer copies them to `%SystemRoot%\Cursors\GlidePearl` and registers the scheme for the current user. Keep **Uninstall.inf** for removal.
 
 <details>
