@@ -61,6 +61,8 @@ In the tray menu, choose a trail length or turn it off. Adjust click glow and fi
 
 ## Compatibility and privacy
 
+For web dividers, follow the [optional Chrome extension setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#browser-support). The extension is a separate download.
+
 The **Extras** folder contains 11 shapes for apps that allow custom cursor assignments. Software that draws its own cursors may override your choices.
 
 Preferences stay on your device. Optional refraction starts off and requires consent. It samples up to 96 × 96 pixels beneath the pointer in memory. The app does not save or transmit these images.

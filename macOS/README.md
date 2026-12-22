@@ -33,6 +33,8 @@ The app remembers your trail and click settings. The theme manager controls the 
 
 ## Compatibility and privacy
 
+For web dividers, follow the [optional Chrome extension setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#browser-support). The extension is a separate download.
+
 Support varies by cursor manager, app and macOS version. Protected surfaces and some full-screen spaces may hide the trail.
 
 Motion reads pointer position and button state for its click-through overlay. Recent movement stays in memory and preferences stay on your device. Motion does not capture the screen, record keystrokes or contact a server. Review your theme manager separately.
