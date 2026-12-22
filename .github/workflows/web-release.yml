@@ -1,0 +1,108 @@
+name: Verify and attach Web Dividers 1.2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'Zosterops-lyy/Glide-Pearl-Cursor' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the release ZIP in Chromium
+        run: |
+          set -euo pipefail
+          echo '0c5d3149eff4c2a28083aa1cef92cd1ba83cc6e71641c6d785aa3bc996f378e3  .github/Glide-Pearl-Web-1.2.zip' | sha256sum -c -
+          unzip -q .github/Glide-Pearl-Web-1.2.zip -d test-ext
+          npm install --no-save --no-audit --ignore-scripts --no-fund playwright@1.56.1
+          npx playwright install --no-shell chromium
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict'),file=require('node:path').resolve('test-ext');
+          (async()=>{
+           for(const dpr of [1,1.25,2]){
+            const ctx=await chromium.launchPersistentContext('',{headless:true,channel:'chromium',deviceScaleFactor:dpr,viewport:{width:700,height:440},args:['--disable-extensions-except='+file,'--load-extension='+file]});
+            try {
+             const page=await ctx.newPage();
+             const html=`<!doctype html><style>
+              body{margin:0}div{height:42px;width:200px}
+              .cursor-col-resize{cursor:col-resize}
+              #custom{cursor:col-resize}
+              #safe{cursor:text}
+              #split{cursor:row-resize}
+              </style><div class="cursor-col-resize" id="col">column</div>
+              <div style="cursor:row-resize" id="row">row</div>
+              <div role="separator" id="split" aria-orientation="horizontal" tabindex="0"></div>
+              <div id="custom"></div><div id="safe">text</div>
+              <script>document.querySelector('#col').onpointerdown=e=>e.currentTarget.setPointerCapture(e.pointerId)</script>`;
+             await ctx.route('**/*',route=>route.fulfill({contentType:'text/html',body:html}));
+             for (const site of ['https://a.example','http://b.example']){
+               await page.goto(site+'/');
+               const read=sel=>page.locator(sel).evaluate(e=>getComputedStyle(e).cursor);
+               for (const sel of ['#col','#row','#split']){
+                 const style=await read(sel);
+                 assert(style.includes('data:image/png'),sel+' missing early image '+style.slice(-50));
+                 assert(style.endsWith(sel==='#col'?'ew-resize':'ns-resize'));
+               }
+               assert.equal(await read('#safe'),'text');
+               await page.evaluate(()=>{
+                 window.bad=0;
+                 for(const el of document.querySelectorAll('#col,#row,#split')){
+                   el.addEventListener('pointerover',()=>{if(!getComputedStyle(el).cursor.includes('data:image/png'))window.bad++},true);
+                 }
+               });
+               for(let i=0;i<12;i++){
+                 await page.mouse.move(70,20);
+                 await page.mouse.move(70,60);
+                 await page.mouse.move(70,100);
+                 await page.mouse.move(70,200);
+               }
+               assert.equal(await page.evaluate(()=>window.bad),0);
+               await page.mouse.move(70,20);await page.mouse.down();await page.mouse.move(70,200);
+               assert((await read('#safe')).endsWith('ew-resize'));
+               await page.mouse.up();assert.equal(await read('#safe'),'text');
+               await page.mouse.move(70,148);
+               await page.waitForSelector('#custom[data-gp-divider="col"]',{timeout:3000});
+               await page.mouse.move(640,350);assert((await read('#custom')).includes('data:image/png'));
+               await page.evaluate(()=>document.getElementById('custom').style.cursor='text');
+               assert.equal(await read('#custom'),'text');
+               console.log('PASS',site,dpr,'early CSS, repeated hover, drag, release, cached custom handle, invalidation');
+             }
+            }finally{await ctx.close()}
+           }
+          })().catch(e=>{console.error(e.stack.slice(0,500));process.exitCode=1});
+          NODE
+  publish:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Add the optional Web Dividers download to the desktop release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file=Glide-Pearl-Web-1.2.zip
+          tag=glide-pearl-6.0.4-r5
+          echo '0c5d3149eff4c2a28083aa1cef92cd1ba83cc6e71641c6d785aa3bc996f378e3  .github/Glide-Pearl-Web-1.2.zip' | sha256sum -c -
+          test "$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq .id)" = "492049331"
+          gh release upload "$tag" ".github/$file"
+          gh release view "$tag" --json body --jq .body > notes.md
+          cat >> notes.md <<'NOTE'
+
+          **Optional Chrome extension** · [Web Dividers 1.2](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r5/Glide-Pearl-Web-1.2.zip)
+
+          Extract the ZIP, open `chrome://extensions`, turn on Developer mode and choose **Load unpacked**. Select the folder containing `manifest.json` and refresh open tabs. For an existing installation, replace the files and click **Reload**.
+
+          Extension SHA-256 · `0c5d3149eff4c2a28083aa1cef92cd1ba83cc6e71641c6d785aa3bc996f378e3`
+          NOTE
+          gh release edit "$tag" --notes-file notes.md
