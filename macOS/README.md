@@ -33,7 +33,7 @@ The app remembers your trail and click settings. The theme manager controls the 
 
 ## Compatibility and privacy
 
-For web dividers, follow the [optional Chrome extension setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#browser-support). The extension is a separate download.
+For image zoom, dividers and other web cursors, follow the [optional Chrome extension setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor#browser-support). The extension is a separate download.
 
 Support varies by cursor manager, app and macOS version. Protected surfaces and some full-screen spaces may hide the trail.
 
