@@ -22,15 +22,13 @@ Windows Full is unsigned. The macOS app is ad hoc signed and has no Apple notari
 
 ## Browser support
 
-[Download Web Dividers 1.2 for Chrome](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/download/glide-pearl-6.0.4-r5/Glide-Pearl-Web-1.2.zip) · Optional on Windows and macOS
+[Download Web Dividers 1.2 for Chrome](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Glide-Pearl-Web-1.2.zip) · Optional on Windows and macOS
 
 Use this extension if a website shows its own resize cursor when you move between panes, columns or rows. It works with either desktop edition or on its own.
 
 1. Extract the ZIP to a folder you plan to keep.
 2. Open `chrome://extensions`, enable **Developer mode** and click **Load unpacked**. Choose the folder containing `manifest.json`.
 3. Choose site access under **Details**, then refresh open tabs. Click the extension icon to try both dividers.
-
-**Updating from 1.1?** Replace the files in the same folder, click **Reload** on the extension card and refresh your tabs.
 
 The extension uses local images on permitted HTTP and HTTPS pages. It does not read page text or send data. Browser controls, restricted pages and custom-drawn cursors may be unaffected.
 
