@@ -59,7 +59,7 @@ In the tray menu, choose a trail length or turn it off. Adjust click glow and fi
 
 ## Compatibility and privacy
 
-The **Extras** folder contains 11 shapes for apps that allow custom cursor assignments. See **Browser/INSTALL.txt** for web apps. Software that draws its own cursors may override your choices.
+The **Extras** folder contains 11 shapes for apps that allow custom cursor assignments. Software that draws its own cursors may override your choices.
 
 Preferences stay on your device. Optional refraction starts off and requires consent. It samples up to 96 × 96 pixels beneath the pointer in memory. The app does not save or transmit these images.
 
@@ -67,10 +67,9 @@ Preferences stay on your device. Optional refraction starts off and requires con
 
 - **Full** · Choose **Exit and restore**, remove any startup shortcut you created and delete the extracted folder.
 - **Classic** · Apply another scheme. If you used the installer, right-click **Uninstall.inf** and choose **Install**. This removes the shared files for all users. For a manual setup, delete the saved scheme and remove the files.
-- **Web apps** · Remove the extension before deleting its folder.
 
 ## Project files
 
-**Motion** contains the interactive preview and rendered examples. **Theme** contains the cursor files, installers and additional shapes. The Windows application is distributed as a binary.
+Open **Motion/Preview.html** for an offline demo. **Theme** contains the cursor files, installers and additional shapes. The Windows application is distributed as a binary.
 
 [MIT License](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/blob/main/LICENSE) · Design and implementation assistance by **ChatGPT 6.3 Astra**.

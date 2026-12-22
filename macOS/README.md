@@ -33,7 +33,7 @@ The app remembers your trail and click settings. The theme manager controls the 
 
 ## Compatibility and privacy
 
-See **Browser/INSTALL.txt** in the ZIP for web apps. Support varies by cursor manager, app and macOS version. Protected surfaces and some full-screen spaces may hide the trail.
+Support varies by cursor manager, app and macOS version. Protected surfaces and some full-screen spaces may hide the trail.
 
 Motion reads pointer position and button state for its click-through overlay. Recent movement stays in memory and preferences stay on your device. Motion does not capture the screen, record keystrokes or contact a server. Review your theme manager separately.
 
@@ -41,15 +41,14 @@ Motion reads pointer position and button state for its click-through overlay. Re
 
 - **Motion** · Choose **Quit Glide Pearl Motion** and move the app to the Trash.
 - **Theme** · Restore your default pointers in the theme manager, then remove Glide Pearl.
-- **Web apps** · Remove the extension before deleting its folder.
 
 ## Project files
 
-**Motion** contains the menu bar app source, build script and animation preview. **Theme** contains the cursor theme and pointer sheet.
+**Motion** contains the menu bar app source and build script. **Theme** contains the cursor theme and pointer sheet.
 
 ### Build from source
 
-From the repository root on a Mac with Python 3.9+ and Xcode Command Line Tools, run the following command.
+From the repository root on a Mac with Xcode Command Line Tools, run the following command.
 
 ```bash
 bash macOS/Motion/build.sh

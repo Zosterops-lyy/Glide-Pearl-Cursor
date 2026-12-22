@@ -1,33 +1,27 @@
 # Glide Pearl
 
-Pearl-white cursors for Windows and macOS. A single ribbon of light follows each turn and fades when you stop. Left and right clicks glow pink and cyan.
+Pearl-white pointers for Windows and macOS. A single trail follows each turn and fades as you stop. Left clicks glow pink and right clicks glow cyan.
+
+![Windows and macOS cursors tracing mirrored paths, clicking and loading in sync](.github/preview.gif)
 
 ## Downloads
 
 | Windows | macOS |
 | :---: | :---: |
-| [<img src="Windows/Motion/motion.gif" width="420" alt="Windows motion preview">](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows) | [<img src="macOS/Motion/motion.gif" width="420" alt="macOS motion preview">](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/macOS) |
+| **[Motion + theme · ZIP][win]** | **[Motion + theme · ZIP][mac]** |
+| [Theme only · ZIP][classic] | [Theme only · Cape][cape] |
 | Windows 10 (2004+) or 11 · x64 | macOS 12+ · Intel or Apple silicon |
-| **[Full · ZIP][win]** | **[Motion + Theme · ZIP][mac]** |
-| [Theme only · Classic ZIP][classic] | [Theme only · Cape][cape] |
-| [Setup and controls](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows) · 6.0.4 | [Setup and controls](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/macOS) · 1.0.0 preview |
+| [Setup and controls · 6.0.4](Windows/README.md) | [Setup and controls · 1.0.0 preview](macOS/README.md) |
 
-Both themes include animated loading pointers. Choose **Full** or **Motion + Theme** for trails and click effects. On macOS, apply the theme in a compatible cursor manager.
+For trails and click effects, choose **Motion + theme**. Both standalone themes include animated loading pointers.
 
-[Interactive preview][preview] · [Web app setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/browser/#install) · [Checksums](SHA256SUMS.txt)
-
-## Setup
-
-| | [Windows](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows) | [macOS](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/macOS) |
-| --- | --- | --- |
-| **Motion** | Open **Glide.exe** and choose **Apply to Windows**. | Move **Glide Pearl Motion.app** to Applications and open it. |
-| **Theme** | Full applies the theme. For Classic, install **Install.inf** and select **Glide Pearl** in Mouse Properties. | Import **Glide-Pearl.cape** in your cursor manager and apply **Glide Pearl**. |
-| **Controls** | Use the system tray to adjust or pause effects. | Use the menu bar to adjust or pause effects. |
+- **Windows** · Extract the Full ZIP, open **Glide.exe** and choose **Apply to Windows**. For the Classic theme alone, install **Install.inf** and select **Glide Pearl** in Mouse Properties.
+- **macOS** · Move **Glide Pearl Motion.app** to Applications and open it. Import **Glide-Pearl.cape** in a compatible cursor manager to apply the theme.
 
 Windows Full is unsigned. The macOS app is ad hoc signed and has no Apple notarization. Keep system protections enabled if either app is blocked.
 
 <details>
-<summary>View all pointer shapes on light and dark backgrounds</summary>
+<summary>View the pointer sets on light and dark backgrounds</summary>
 
 Arrows and hands have a pearl finish. Fine shapes use solid white strokes with a soft glow.
 
@@ -39,15 +33,15 @@ Arrows and hands have a pearl finish. Fine shapes use solid white strokes with a
 
 ![macOS pointer theme](macOS/Theme/pointers.png)
 
-**Selection, resizing and dragging · 11 roles**
+**Additional shapes · 11 roles**
 
-![Dividers, cell selection, vertical text, zoom, hands and action arrows](browser/pointers.png)
+![Dividers, cell selection, vertical text, zoom, hands and action arrows](Windows/Theme/Extras/pointers.png)
 
-[Cursor files for compatible apps](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/Windows/Theme/Extras) · [Web app setup](https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/tree/main/browser)
+[Assign individual cursor files in compatible apps](Windows/Theme/Extras/README.txt). Apps that draw their own pointers may override the theme.
 
 </details>
 
-The previews use simulated input. Appearance varies by display and application.
+The animation uses simulated input and each platform's renderer. [Try the offline Windows preview][preview] · [Checksums][sums]
 
 [MIT License](LICENSE) · Design and implementation assistance by **ChatGPT 6.3 Astra**.
 
@@ -56,3 +50,4 @@ The previews use simulated input. Appearance varies by display and application.
 [mac]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Glide-Pearl-Mac-1.0.0.zip
 [cape]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Glide-Pearl.cape
 [preview]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/Preview.html
+[sums]: https://github.com/Zosterops-lyy/Glide-Pearl-Cursor/releases/latest/download/SHA256SUMS.txt

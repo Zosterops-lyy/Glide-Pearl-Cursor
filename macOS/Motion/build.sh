@@ -29,7 +29,6 @@ cp Motion/Info.plist "$app/Contents/"
 cp Theme/Glide-Pearl.cape ../LICENSE "$resources/"
 cp Theme/Glide-Pearl.cape README.md "$dir/"
 cp ../LICENSE "$dir/LICENSE.txt"
-python3 ../tools/package.py browser "$dir"
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict --verbose=2 "$app"
 
