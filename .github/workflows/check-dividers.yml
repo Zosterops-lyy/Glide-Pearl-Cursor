@@ -1,0 +1,157 @@
+name: Verify and attach Web Dividers 1.3
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'Zosterops-lyy/Glide-Pearl-Cursor' && github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check the release ZIP in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '0a5ce4ca60c7b0a40a28bb626b4fead37df82d4c7deae0ae0bdcb8ac6726fe01  .github/Glide-Pearl-Web-1.3.zip' | sha256sum -c -
+          unzip -q .github/Glide-Pearl-Web-1.3.zip -d test-ext
+          npm install --no-save --no-audit --ignore-scripts --no-fund playwright@1.56.1 pngjs@7.0.0
+          npx playwright install --no-shell chromium
+          node <<'NODE'
+          const {chromium}=require('playwright'), {PNG}=require('pngjs');
+          const assert=require('node:assert/strict'),file=require('node:path').resolve('test-ext');
+          (async()=>{
+           for(const dpr of [1,1.25,2]){
+            const ctx=await chromium.launchPersistentContext('',{headless:true,channel:'chromium',deviceScaleFactor:dpr,viewport:{width:720,height:540},args:['--disable-extensions-except='+file,'--load-extension='+file]});
+            try {
+             const page=await ctx.newPage();
+             const html=`<!doctype html><style>
+              body{margin:0}div{height:48px;width:360px}
+              .cursor-col-resize{cursor:col-resize}
+              #custom{cursor:col-resize}
+              #safe{cursor:text} #hand{cursor:pointer} #plain{cursor:default}
+              #split{cursor:row-resize}
+              canvas{filter:drop-shadow(0 4px 5px black)!important;box-shadow:0 3px 8px black!important;background:black!important}
+              </style><div class="cursor-col-resize" id="col"></div>
+              <div style="cursor:row-resize" id="row"></div>
+              <div role="separator" id="split" aria-orientation="horizontal" tabindex="0"></div>
+              <div id="custom"></div><div id="safe"></div><div id="hand"></div><div id="plain"></div>
+              <script>document.querySelector('#col').onpointerdown=e=>e.currentTarget.setPointerCapture(e.pointerId)</script>`;
+             await ctx.route('**/*',route=>route.fulfill({contentType:'text/html',body:html}));
+             for (const site of ['https://a.example','http://b.example']){
+               await page.goto(site+'/');
+               const light=site.startsWith('https:');
+               await page.evaluate(light=>document.body.style.background=light?'white':'#202020',light);
+               const read=sel=>page.locator(sel).evaluate(e=>getComputedStyle(e).cursor);
+               const ink=page.locator('canvas[data-gp-ink]');
+               for(const sel of ['#col','#row','#split']){
+                 const style=await read(sel);
+                 assert(style.includes('data:image/png'),sel+' missing early image '+style.slice(-50));
+               }
+               for(const [sel,y,axis] of [['#col',24,'col'],['#row',72,'row'],['#split',120,'row'],['#custom',168,'col']]){
+                 await page.mouse.move(120,y);
+                 await ink.waitFor({timeout:3500});
+                 assert.equal(await read(sel),'none');
+                 assert.equal(await ink.getAttribute('data-gp-ink'),axis);
+                 const info=await ink.evaluate(e=>{
+                   const s=getComputedStyle(e),r=e.getBoundingClientRect();
+                   return [s.pointerEvents,s.filter,s.boxShadow,r.x,r.y,r.width,r.height,document.elementFromPoint(r.x+16,r.y+16).id]
+                 });
+                 assert.deepEqual(info,['none','none','none',104,y-16,32,32,sel.slice(1)]);
+                 if(sel==='#col'||sel==='#row'){
+                   const png=PNG.sync.read(await page.screenshot({clip:{x:100,y:y-20,width:40,height:40}}));
+                   let changed=0,white=0,glow=0,bad=0,edge=0;
+                   for(let i=0;i<png.data.length;i+=4){
+                     const [r,g,b]=png.data.subarray(i,i+3),bg=light?255:32;
+                     const x=i/4%png.width,yy=Math.floor(i/4/png.width);
+                     if(r!==bg||g!==bg||b!==bg){
+                       changed++;
+                       if(Math.min(r,g,b)>242)white++;
+                       if(Math.max(r,g,b)-Math.min(r,g,b)>18)glow++;
+                       if(Math.max(r,g,b)<(light?145:32))bad++;
+                       if(x<2*dpr||x>=38*dpr||yy<2*dpr||yy>=38*dpr)edge++;
+                     }
+                   }
+                   console.log('Pixels',dpr,sel,light,{changed,white,glow,bad,edge});
+                   assert(changed>230 && glow>40 && (light||white>15) && bad===0 && edge===0);
+                 }
+               }
+               await page.mouse.move(120,216);
+               assert((await read('#custom')).includes('data:image/png'));
+               await page.evaluate(()=>document.getElementById('custom').style.cursor='text');
+               assert.equal(await read('#custom'),'text');
+               for(let i=0;i<12;i++){
+                 for(const [sel,y] of [['#col',24],['#row',72],['#split',120]]){
+                   await page.mouse.move(120,y);
+                   assert.equal(await read(sel),'none');assert.equal(await ink.count(),1)
+                 }
+                 await page.mouse.move(120,216);assert.equal(await ink.count(),0)
+               }
+               await page.mouse.move(120,24);await page.mouse.down();await page.mouse.move(120,216);
+               assert.equal(await read('#safe'),'none');assert.equal(await ink.getAttribute('data-gp-ink'),'col');
+               await page.mouse.up();
+               for(const [sel,y,c] of [['#safe',216,'text'],['#hand',264,'pointer'],['#plain',312,'default']]){
+                 await page.mouse.move(120,y);assert.equal(await read(sel),c);assert.equal(await ink.count(),0);
+               }
+               await page.mouse.move(120,24);await ink.evaluate(e=>e.remove());
+               assert((await read('#col')).includes('data:image/png'));
+               await page.mouse.move(138,24);assert.equal(await read('#col'),'none');
+               await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+               assert.equal(await ink.count(),0);
+               console.log('PASS',site,dpr,'render, repeated hover, drag, release, fallbacks, unaffected cursors');
+             }
+            }finally{await ctx.close()}
+           }
+          })().catch(e=>{console.error(e.stack.slice(0,850));process.exitCode=1});
+          NODE
+  publish:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Publish the verified Web Dividers ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import hashlib,subprocess as sp,json,os,pathlib
+          repo=os.environ['GH_REPO']
+          assert repo=='Zosterops-lyy/Glide-Pearl-Cursor'
+          def gh(*args):return sp.check_output(['gh',*args])
+          def api(path,*args):
+              data=gh('api','repos/'+repo+'/releases/'+path,*args)
+              if data:return json.loads(data)
+          def items(r):return {a['name']:a for a in r['assets']}
+          r=api('latest')
+          assert r['id']==492049331 and r['tag_name']=='glide-pearl-6.0.4-r5'
+          prev='Glide-Pearl-Web-1.2.zip'
+          name='Glide-Pearl-Web-1.3.zip'
+          sha='0a5ce4ca60c7b0a40a28bb626b4fead37df82d4c7deae0ae0bdcb8ac6726fe01'
+          path=pathlib.Path('.github',name)
+          assert hashlib.sha256(path.read_bytes()).hexdigest()==sha
+          old=items(r)[prev]
+          assert old['id']==920018948 and old['digest']=='sha256:4acbbd2a8084a53c59aa70c5fb3f36639afed2100b51cba238b9b29044b62c64'
+          body=r['body'].replace(prev,name).replace('Web Dividers 1.2','Web Dividers 1.3').replace(old['digest'][7:],sha)
+          assert sha in body and name in body and prev not in body
+          if name not in items(r):gh('release','upload',r['tag_name'],str(path))
+          new=items(api('492049331'))[name]
+          assert new['state']=='uploaded' and new['digest']=='sha256:'+sha
+          assert new['browser_download_url'] in body
+          assert api('492049331','-X','PATCH','-f','body='+body)['body'].strip()==body.strip()
+          api('assets/920018948','-X','DELETE')
+          final=items(api('latest'))
+          assert set(final)==(set(items(r))-{prev})|{name}
+          assert all(a['digest']==final[n]['digest'] for n,a in items(r).items() if n!=prev)
+          print('Verified final release assets and notes.')
+          PYTHON
