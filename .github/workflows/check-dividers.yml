@@ -17,7 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           echo '0a5ce4ca60c7b0a40a28bb626b4fead37df82d4c7deae0ae0bdcb8ac6726fe01  .github/Glide-Pearl-Web-1.3.zip' | sha256sum -c -
-          unzip -q .github/Glide-Pearl-Web-1.3.zip -d test-ext
+          python -m zipfile -e .github/Glide-Pearl-Web-1.3.zip test-ext
           npm install --no-save --no-audit --ignore-scripts --no-fund playwright@1.56.1 pngjs@7.0.0
           npx playwright install --no-shell chromium
           node <<'NODE'
